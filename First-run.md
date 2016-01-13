@@ -1,0 +1,1 @@
+This tutorial will guide you through guide you through the steps of your first SeisSol simulation. We will use the [SCEC TPV16 benchmark](http://scecdata.usc.edu/cvws/tpv16_17docs.html) as an example in this tutorial. We assume that you have successfully compiled SeisSol with the options `parallelization=hybrid` and `generatedKernels=yes`.
