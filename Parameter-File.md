@@ -1,9 +1,15 @@
-# The Parameter File
-* **Paths:** The parameter file might contain paths to other files or directories. A path is given as a string in the parameter file but has additional restrictions. Paths might be an absolute or relative to the starting directory of the execution. If the path is used for an output file, the user has to make sure that the directory exists. (E.g. If the path is set to "output/wavefield", then the directory "output" must exist.)
-* **Path prefixes:** Path prefixes are similar to paths. However, SeisSol will automatically append a filename extension or other suffixes (e.g. "-fault").
+# General Information
+The parameter file in SeisSol is based on the Fortran NAMELIST format. The file is divided into the different sections described below. Each section has a set of configuration parameters that influences the execution of SeisSol. Each configuration parameter can be one of the following:
+* **Integer**
+* **Float**
+* **String**
+* **Path** A path references a file or a directory and is given as a string in the parameter file with additional restrictions. Paths might be an absolute or relative to the starting directory of the execution. If the path is used for an output file, the user has to make sure that the directory exists. (E.g. If the path is set to "output/wavefield", then the directory "output" must exist.)
+* **Path prefix** Path prefixes are similar to paths. However, SeisSol will automatically append a filename extension or other suffixes (e.g. "-fault").
+
+# Sections
 
 ## Output
-## Checkpoints
+### Checkpoints
 Checkpoints are also configured in the output section.
 * **checkPointInterval**: The checkpoint interval is a non-negative floating point number and gives the interval in _simulated time_ for checkpoints. If the interval is set to zero, no checkpoints will be generated (Default: 0)
 * **checkPointFile**: This parameter is a _path prefix_ to the location of the checkpoint(s).
