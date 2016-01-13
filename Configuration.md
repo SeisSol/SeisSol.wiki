@@ -12,7 +12,7 @@ To set up a SeisSol run, you need to do the following steps (assuming, your are 
 
         echo $PWD/Maple/ > launch_SeisSol/DGPATH
 
-4. Copy the Matrix directory to the launch directory:
+4. Copy the Matrix description files to the launch directory (only required for the generated kernels version):
 
         cp preprocessing/matrices/*.xml launch_SeisSol/
 
