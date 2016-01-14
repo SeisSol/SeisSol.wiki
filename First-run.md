@@ -2,7 +2,7 @@ This tutorial will guide you through guide you through the steps of your first S
 
 # Setup
 * Follow the steps 1. - 4. from the [[configuration documentation|configuration]].
-* Download the [parameter file and additional setup files](coming soon) and unzip them in your launch directory.
+* Download the [parameter file and additional setup files](https://syncandshare.lrz.de/dl/fi14PgsKkBoMwWr6LfJTY78R/common.zip) and unzip them in your launch directory.
 * Download the [mesh file](coming soon). For performance reasons, we suggest that you store the mesh in a scratch file system (if one is available at your cluster) and create a symbolic link in your launch directory (`ln -s <path/to/mesh.neu> launch_SeisSol/mesh.neu`). You may not see a huge difference in this small test case but for larger meshes, this is the recommended strategy.
 * Copy the parameter template to `launch_SeisSol/parameters.par`: `cp launch_SeisSol/parameters.template launch_SeisSol/parameters.par`
 * Edit the parameter file:
