@@ -1,6 +1,6 @@
 # Installation
 
-* **The parallel SCons build fails when Scalasca is used.**
+* **The parallel SCons build fails when Scalasca is enabled.**
   Scorep can not compile two files in parallel if they have the same name even if they are in different directories. As a workaround when building SeisSol with Scalasca, omit the `-j` option.
 
 * **The SCons configuration step fails, although all dependencies are installed and all variables are correct.**  
