@@ -13,4 +13,8 @@ This tutorial will guide you through guide you through the steps of your first S
 * Create the output directory: `mkdir launch_SeisSol/output`. For the output files it might also be beneficial to store them in a scratch file system. In this case, create the output directory in your scratch file system and a symbolic link `launch_SeisSol/output` to this directory.
 
 # Execution
+To execute SeisSol, change to the `launch_SeisSol` directory and run `OMP_NUM_THREADS=<threads> mpiexec  -np <n> ./SeisSol_<configuration> parameters.par`. `<configuration>` depends on your compilation setting. `<n>` is the number of processes and should be either 8, 16 or 32 depending on the partition file you are using. `<threads>` is the number of OpenMP threads per process.  
+**Hint:** Depending on the system you are using, the MPI launcher might be different from `mpiexec` (e.g. `mpiexec.hydra`).
+
 # Result verification
+_Coming soon_
