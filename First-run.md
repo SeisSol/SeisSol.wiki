@@ -9,7 +9,7 @@ This tutorial will guide you through guide you through the steps of your first S
 * Copy the parameter template to `launch_SeisSol/parameters.par`: `cp launch_SeisSol/parameters.template launch_SeisSol/parameters.par`
 * Edit the parameter file:
   * Replace `MESH_BASE_NAME_TAG` with `'tpv33_gmsh'` (including the quotation marks and assuming that you named the mesh file `tpv33_gmsh.neu`)
-  * Replace `MESH_FORMAT_TAG` with `Gambit3D-fast` (including the quotation marks)
+  * Replace `MESH_FORMAT_TAG` with `'Gambit3D-fast'` (including the quotation marks)
   * Replace `OUTPUT_FORMAT_TAG` with `10` (this will disable wave field output; receivers will still be written)
 * Create the output directory: `mkdir launch_SeisSol/output`. For the output files it might also be beneficial to store them in a scratch file system. In this case, create the output directory in your scratch file system and a symbolic link `launch_SeisSol/output` to this directory.
 
