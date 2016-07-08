@@ -6,5 +6,6 @@ Welcome to the SeisSol wiki!
 4. [[Invoking SeisSol]]
    1. [[Configuration]]
    2. [[Parameter File]]
+   3. [[Environment Variables]]
 5. [[Further documentation]]
 6. [[Known Issues]]
