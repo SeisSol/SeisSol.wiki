@@ -20,3 +20,4 @@ To set up a SeisSol run, you need to do the following steps (assuming, your are 
 6. Copy any additional input files referenced in the parameter file to your launch directory
 7. Create symbolic links to the mesh file(s) in your launch directory
 8. Make sure output and checkpoint directories exist
+9. Optional: set [[environment variables]] for tuning
