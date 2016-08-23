@@ -13,3 +13,7 @@ The wave field and fault output use the [XdmfWriter](https://github.com/TUM-I5/X
 * **SEISSOL_CHECKPOINT_SION_NUM_FILES** Number of SIONlib files. (default: 1, SIONlib back-end only)
 * **SEISSOL_CHECKPOINT_SION_COLL_SIZE** The collective size in SIONlib. Set to 0 for disabling collective operations. See [SIONlib documentation](https://apps.fz-juelich.de/jsc/sionlib/docu/collective_page.html) for more details. (default: 0, SIONlib back-end only)
 * **SEISSOL_CHECKPOINT_SION_COLL_MODE** The collective mode for SIONlib. Should be either _merge_ or _normal_. See [SIONlib documentation](https://apps.fz-juelich.de/jsc/sionlib/docu/collective_page.html) for more details. (default: 'merge', SIONlib back-end only)
+
+# Additional variables for external libraries:
+* [XdmfWriter](https://github.com/TUM-I5/XdmfWriter/wiki)
+* [ASYNC](https://github.com/TUM-I5/ASYNC/wiki)
