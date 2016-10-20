@@ -10,7 +10,7 @@ The parameter file in SeisSol is based on the Fortran NAMELIST format. The file 
 # Sections
 
 ## Discretization
-* **ClusteredLTS**: An integer defining the algorithm used for clustered local time-stepping. `1` means global time-stepping, `2`, `3`, ... defines the multi-rate for the time steps of the clusters (Default: 0)
+* **ClusteredLTS**: An integer defining the algorithm used for clustered local time-stepping. `1` means global time-stepping, `2`, `3`, ... defines the multi-rate for the time steps of the clusters. (Default: 0)
 
 ## Output
 * **OutputRegionBounds**: A floating point array of size 6 that describes the region of the wave field that should be written. The region is specified in the form `xmin xmax ymin ymax zmin zmax`. The default is `0 0 0 0 0 0` and means that the entire domain should be written.
