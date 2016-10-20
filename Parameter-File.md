@@ -9,6 +9,9 @@ The parameter file in SeisSol is based on the Fortran NAMELIST format. The file 
 
 # Sections
 
+## Discretization
+* **ClusteredLTS**: An integer defining the algorithm used for clustered local time-stepping. `1` means global time-stepping, `2`, `3`, ... defines the multi-rate for the time steps of the clusters (Default: 0)
+
 ## Output
 * **OutputRegionBounds**: A floating point array of size 6 that describes the region of the wave field that should be written. The region is specified in the form `xmin xmax ymin ymax zmin zmax`. The default is `0 0 0 0 0 0` and means that the entire domain should be written.
 
@@ -16,8 +19,8 @@ The parameter file in SeisSol is based on the Fortran NAMELIST format. The file 
 Checkpoints are also configured in the output section.
 * **checkPointInterval**: The checkpoint interval is a non-negative floating point number and gives the interval in _simulated time_ for checkpoints. If the interval is set to zero, no checkpoints will be generated (Default: 0)
 * **checkPointFile**: This parameter is a _path prefix_ to the location of the checkpoint(s).
-* **checkPointBackend**: The checkpoint back-end is specified via a string. Currently, the following backends are supported: _posix_, _hdf5_, _mpio_, _mpio_async_, _sionlib_, _none_. If _none_ is specified, checkpoints are disabled. To use the HDF5, MPI-IO or SIONlib back-ends you need to compile SeisSol with HDF5, MPI or SIONlib respectively. (Default: 'none')  
-**Warning**: When using an asynchronous back-end (_mpio_async_), you might lose **2 * checkPointInterval** of your computation.
+* **checkPointBackend**: The checkpoint back-end is specified via a string. Currently, the following backends are supported: `posix`, `hdf5`, `mpio`, `mpio_async`, `sionlib`, `none`. If `none` is specified, checkpoints are disabled. To use the HDF5, MPI-IO or SIONlib back-ends you need to compile SeisSol with HDF5, MPI or SIONlib respectively. (Default: `none`)  
+**Warning**: When using an asynchronous back-end (`mpio_async`), you might lose **2 * checkPointInterval** of your computation.
 
 You cannot explicitly specify to load a checkpoint. If the active checkpoint back-end finds a valid checkpoint during the initialization, it will load it automatically.
 
