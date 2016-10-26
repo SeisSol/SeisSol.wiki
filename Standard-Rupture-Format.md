@@ -14,7 +14,7 @@ The MCS can be specified by a string describing its projection in the same way a
 ```
 would lead to UTM projection of latitude and longitude and
 ```
-+proj=geocent +datum=WGS84 +units=m +axis=seu +no_def
++proj=geocent +datum=WGS84 +units=m +axis=seu +no_defs
 ```
 would lead to a geocentric coordinate system. You can test the correctness of your projection string by invoking `cs2cs` from the proj.4 application suite. For example,
 ```
@@ -64,7 +64,7 @@ which tells you the following:
 * u_1 = {-0.866025403784439, 0.5, -0}, u_2 = {3.06161699786838e-17, 5.30287619362453e-17, -1}, u_3 = {-0.5, -0.866025403784439, -6.12323399573677e-17}, where u_1 is the strike direction, u_2 is orthogonal to the strike direction but lies in the fault plane, and u_3 is the normal direction.
 
 ### Using an NRF file in SeisSol
-Add the following section to your parameter file
+Add the following section to your parameter file:
 ```
 &SourceType
 Type = 42
