@@ -62,3 +62,12 @@ which tells you the following:
 * The shear modulus is 0 Pa, which means that SeisSol will take the shear modulus from the element in which the point source resides.
 * The subfault has an area of 250000 square meters. (Be careful, in the SRF you have to give it in square centimetres.)
 * u_1 = {-0.866025403784439, 0.5, -0}, u_2 = {3.06161699786838e-17, 5.30287619362453e-17, -1}, u_3 = {-0.5, -0.866025403784439, -6.12323399573677e-17}, where u_1 is the strike direction, u_2 is orthogonal to the strike direction but lies in the fault plane, and u_3 is the normal direction.
+
+### Using an NRF file in SeisSol
+Add the following section to your parameter file
+```
+&SourceType
+Type = 42
+FileName = 'sources.nrf'
+/
+```
