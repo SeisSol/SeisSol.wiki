@@ -4,7 +4,7 @@ With help of the SRF format, one may specify several subfaults (point sources), 
 * we are able to use a binary format which greatly reduces the loading time.
 
 ## NetCDF Rupture Format (NRF)
-The NRF is an intermediate format for describing kinematic rupture models. It is not meant to be used directly but it should be generated from a SRF file. To do so, you require the tool [rconv](preprocessing/science/rconv/README.md).
+The NRF is an intermediate format for describing kinematic rupture models. It is not meant to be used directly but it should be generated from a SRF file. To do so, you require the tool [rconv](https://github.com/SeisSol/SeisSol/blob/master/preprocessing/science/rconv/).
 
 ### Specifying the MCS
 The main input parameter of rconv is the specification of the MCS. It is very important to specify it right, otherwise you will get wrong moment tensors and wrong subfault locations.
