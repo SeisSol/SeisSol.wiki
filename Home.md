@@ -11,8 +11,8 @@ Welcome to the SeisSol wiki!
    2. [[Parameter File]]
    3. [[Environment Variables]]
 6. [[Output]]
-    1. Preprocessing
-    2. Postprocessing
+    1. Placing receivers
+    2. Postprocessing and Visualization
 7. [[Further documentation]]
    1. ASAGI
    2. kinematic sources
