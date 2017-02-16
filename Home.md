@@ -15,6 +15,7 @@ Welcome to the SeisSol wiki!
     2. Postprocessing and Visualization
 7. [[Further documentation]]
    1. ASAGI
-   2. kinematic sources
+   2. Kinematic sources
        1. [[Standard Rupture Format]]
+   3. Dynamic Rupture
 8. [[Known Issues]]
