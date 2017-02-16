@@ -14,15 +14,15 @@ If the points of the cloud share the same coordinates along a row or a column, t
 `python createGOCADTSurfNXNY.py ScecRoughFault.dat fault.ts`  
 
 #CAD model generation in GOCAD
-Now lets combine all these data into a CAD model using GOCAD.  
+Now let's combine all these data into a CAD model using GOCAD.  
 Launch Gocad and create a new project. Use the default modules. Change Depth to meters, and Depth axis to Upwards.
-Don't specify the coordinates system. We prefer to projected our CAD model (if necessary) just before inputing it to the mesher.  
-File/Import/Gocad Objects and select the two surfaces (fault.ts and topography.ts and the pl file).  
+Don't specify the coordinates system. We prefer to projected our CAD model (if necessary) just before inputing it to the mesher (using convertDxf2Stl.py).  
+File/Import/Gocad Objects and select the two surfaces (fault.ts and topography.ts) and the pl file.  
 ![objects in gocad](https://www.geophysik.uni-muenchen.de/~ulrich/gocadtuto1.png)
 
 ## Creating the bottom and sides surfaces  
 Surface/New/Closed Curved , choose an name, uncheck 'Dissociate vertices' in advance (always do that), Click on apply and Click on the curve 'bottom'.  
-Surface/New/Builts in Forms/Tube, choose an name, curve 'bottom', dir expension along z 80e3, number of level (e.g.) 8, uncheck 'Dissociate vertices'.
+Surface/New/Builts in Forms/Tube, choose an name, curve 'bottom', dir expension along z 80e3, number of level 8(for example), uncheck 'Dissociate vertices'.
 
 ![objects in gocad](https://www.geophysik.uni-muenchen.de/~ulrich/gocadtuto2.png)  
 
