@@ -16,4 +16,5 @@ Welcome to the SeisSol wiki!
 7. [[Further documentation]]
    1. ASAGI
    2. kinematic sources
+       1. [[Standard Rupture Format]]
 8. [[Known Issues]]
