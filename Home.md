@@ -4,8 +4,8 @@ Welcome to the SeisSol wiki!
 2. [[Compilation]]
 3. [[First run]]
 4. [[Structural models]]
-   1. CAD models
-   2. Meshing
+   1. [[CAD models]]
+   2. [[Meshing]]
 5. [[Invoking SeisSol]]
    1. [[Configuration]]
    2. [[Parameter File]]
