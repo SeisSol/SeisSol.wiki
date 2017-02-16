@@ -7,7 +7,7 @@ Basically, the 2 dat files are describing structured point clouds representing t
 The pl file (Gocad ASCII File format) describes 2 manually set curves used for defining the model extend.
 
 First, we construct the a triangulated surface from the structured point cloud using createGOCADTSurfNXNY.py:
-python createGOCADTSurfNXNY.py --NX 161 topography.dat topography.ts
+`python createGOCADTSurfNXNY.py --NX 161 topography.dat topography.ts`
 If the points of the cloud share the same coordinates along a row or a column, then the -NX option can be ommited: 
-python createGOCADTSurfNXNY.py ScecRoughFault.dat fault.ts
+`python createGOCADTSurfNXNY.py ScecRoughFault.dat fault.ts`
 
