@@ -7,7 +7,7 @@ https://github.com/SeisSol/SeisSol/tree/master/preprocessing/meshing/GocadRelate
 Two dat files contain the structured point clouds representing the topographic layer and the fault.
 The pl file (Gocad ASCII File format) describes 2 manually set curves used for defining the model extend.
 
-# triangulating structured point clouds
+# Triangulating structured point clouds
 First, we construct triangulated surfaces from the structured point clouds using createGOCADTSurfNXNY.py  
 `python createGOCADTSurfNXNY.py --NX 161 topography.dat topography.ts`  
 If the points of the cloud share the same coordinates along a row or a column, then the -NX option can be ommited  
