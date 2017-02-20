@@ -6,6 +6,7 @@ Welcome to the SeisSol wiki!
 4. Structural models
    1. [[CAD models]]
    2. [[Meshing]]
+   3. [[Gmsh]]
 5. [[Invoking SeisSol]]
    1. [[Configuration]]
    2. [[Parameter File]]
