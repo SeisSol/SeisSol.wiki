@@ -67,6 +67,7 @@ D. Installing netCDF
 E. Compiling SeisSol
 --------------------
 Add the following build variables to the file build/options/supermuc_mac_cluster.py
+```
 compileMode=release 
 arch=$ARCH 
 order=$ORDER 
@@ -75,7 +76,7 @@ netcdf=yes
 netcdfDir=$HOME 
 hdf5='yes'
 hdf5Dir=$HOME
-
+```
 with:
 compileMode - release/debug
 ARCH - target architecture
@@ -95,10 +96,9 @@ Please note, this builds the generated kernel version of SeisSols. For SeisSol c
 the generatedKernels=no switch. However this result in roughly 6X less performance. The classic version won't be maintained anymore in the near future.
 
 
-================================================================
-III. Running SeisSol
-================================================================
 
+F. Running SeisSol
+--------------------
 1. Follow the instructions on: https://github.com/SeisSol/SeisSol/wiki/Configuration
 2. run SeisSol version of interest
 2a. To run the example: ./SeisSol_release_.... PARAMETER.PAR 
