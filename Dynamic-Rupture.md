@@ -27,10 +27,10 @@ z        y         free-surface  North
 
 * Arbitrary fault orientation possible, except a fault in the xy-plane, i.e. parallel to the free surface
 
-* Output in fault coordinate system
-	n = normal vector, from + y → - y
-	s = along-strike vector
-	d = along-dip vector, pointing in -z direction (downwards)
+* Fault Output is in fault coordinate system
+	* n = normal vector, from + y → - y
+	* s = along-strike vector
+	* d = along-dip vector, pointing in -z direction (downwards)
 
          nx		           ny					                -sy*nz
 n = ( ny )		s = ( - nx ) * sqrt ( nx^2 + ny^2 )		d = (    	     sx*nz       ) / || d ||
