@@ -1,5 +1,6 @@
 # meshing with SimModeler
-The meshing workflow is presented through a simple example, by meshing the CAD model obtained on this page:  [[CAD model generating using GOCAD: basic tutorial]].  
+The meshing workflow is presented through a simple example, by meshing the CAD model obtained on this page:  
+https://github.com/SeisSol/SeisSol/wiki/Generating-a-CAD-model-using-GOCAD:-basic-tutorial.  
 In particular, the way of importing the CAD model in SimModeler is described in the aforementioned tutorial.
 
 ## Analysis tab
