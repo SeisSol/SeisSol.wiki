@@ -3,6 +3,9 @@ The meshing workflow is presented through a simple example, by meshing the CAD m
 https://github.com/SeisSol/SeisSol/wiki/Generating-a-CAD-model-using-GOCAD:-basic-tutorial.  
 In particular, the way of importing the CAD model in SimModeler is described in the aforementioned tutorial.
 
+## Prerequisite
+To be able to properly define the boundary conditions and to be able to export the mesh in the proper format, SimModeler have to be SeisSol customized. In particular your simModeler path should contains the folders attDefs/simSeisSol, attDefs/seisSol.adi, simSeisSol and /export/simSeisSol/. 
+
 ## Analysis tab
 tab Analysis > Click twice on "New Case" on the Analysis Attributes panel. give a name. If your SimModeler is set for SeisSol, the solver seisSol should appear in the drop down menu.  
 Select the top surface (several surfaces can be selected by holding Shift), click on the + sign > Boundary conditions > Free Surface. And then on Apply-close (no need to enter a name).  
