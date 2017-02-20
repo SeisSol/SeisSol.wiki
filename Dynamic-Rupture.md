@@ -39,7 +39,7 @@ n = ( ny )		s = ( - nx ) * sqrt ( nx^2 + ny^2 )		d = (    	     sx*nz       ) / 
 
 ##Example: Initial stresses for a 60° dipping fault
 Following the SCEC benchmark description of [TPV10](http://scecdata.usc.edu/cvws/download/TPV10_11_Description_v7.pdf) we need to transfer the following initial stresses given in fault coordinates in global coordinates for SeisSol:
-1. normal stress $\sigma_n$ = 7378 Pa/m * (downdip-distance)
+1. normal stress $$\sigma_n$$ = 7378 Pa/m * (downdip-distance)
 2. shear
 Assuming the fault plane in xz-plane, dipping 60° in -y-direction we can use the script '/preprocessing/science/stressrotation3D'
 #Friction laws
