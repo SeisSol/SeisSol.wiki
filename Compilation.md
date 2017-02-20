@@ -66,12 +66,26 @@ D. Installing netCDF
 
 E. Compiling SeisSol
 --------------------
-
-1. scons buildVariablesFile=build/options/supermuc_mac_cluster.py compileMode=release arch=$ARCH numberOfTemporalIntegrationPoints=1 order=$ORDER generatedKernels=yes netcdf=yes netcdfDir=$HOME hdf5Dir=$HOME -j 32 
+Add the following build variables to the file build/options/supermuc_mac_cluster.py
+compileMode=release 
+arch=$ARCH 
+order=$ORDER 
+generatedKernels=yes 
+netcdf=yes 
+netcdfDir=$HOME 
+hdf5='yes'
+hdf5Dir=$HOME
 
 with:
-ORDER convergence order you want to use
-ARCH target architecture
+compileMode - release/debug
+ARCH - target architecture
+ORDER - convergence order you want to use
+generatedKernels - yes/no
+netcdfDir - path to netcdf
+hdf5Dir - path to hdf5
+
+scons -j 32 buildVariablesFile=build/options/supermuc_mac_cluster.py
+
 
 NOTE: SCons will try to detect the correct MPI wrappers. If this fails, you can overwrite the detected wrappers with the variables "mpicc", "mpicxx" and "mpif90".
 
@@ -89,8 +103,6 @@ III. Running SeisSol
 2. run SeisSol version of interest
 2a. To run the example: ./SeisSol_release_.... PARAMETER.PAR 
 
-!!!!
 Further information regarding meshing and parameter files etc. can be found
 in the documentation folder.
 See also [[First run]].
-!!!!
