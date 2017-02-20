@@ -17,7 +17,7 @@ To set up a SeisSol run, you need to do the following steps (assuming, your are 
         cp preprocessing/matrices/*.xml launch_SeisSol/
 
 5. Create your [[parameter file]]
-6. Copy any additional input files referenced in the parameter file to your launch directory
-7. Create symbolic links to the mesh file(s) in your launch directory
+6. Copy any additional input files referenced in the parameter file (for example file with receiver coordinates) to your launch directory
+7. Create symbolic links (ln -s) to the mesh file(s) in your launch directory
 8. Make sure output and checkpoint directories exist
 9. Optional: set [[environment variables]] for tuning
