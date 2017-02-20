@@ -15,8 +15,8 @@ Welcome to the SeisSol wiki!
     1. Placing receivers
     2. Postprocessing and Visualization
 7. [[Further documentation]]
-   1. ASAGI
+   1. [ASAGI](http://www.seissol.org/sites/default/files/asagi.pdf)
    2. Kinematic sources
        1. [[Standard Rupture Format]]
-   3. Dynamic Rupture
+   3. [[Dynamic Rupture]]
 8. [[Known Issues]]
