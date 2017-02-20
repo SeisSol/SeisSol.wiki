@@ -79,15 +79,10 @@ hdf5Dir=$HOME
 ```
 with:
 compileMode - release/debug
-
 ARCH - target architecture
-
 ORDER - convergence order you want to use
-
 generatedKernels - yes/no
-
 netcdfDir - path to netcdf
-
 hdf5Dir - path to hdf5
 
 Get your executable with
