@@ -75,6 +75,7 @@ git clone --recursive https://github.com/SeisSol/SeisSol.git
 Add the following build variables to the file build/options/supermuc_mac_cluster.py
 ```
 compileMode=release 
+parallelization=hybrid 
 arch=$ARCH 
 order=$ORDER 
 generatedKernels=yes 
@@ -84,7 +85,8 @@ hdf5='yes'
 hdf5Dir=$HOME
 ```
 with:
-compileMode - release/debug
+compileMode - release / debug
+parallelization - mpi / hybrid (mpi/openmp)
 ARCH - target architecture
 ORDER - convergence order you want to use
 generatedKernels - yes/no
