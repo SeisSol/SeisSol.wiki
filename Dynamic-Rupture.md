@@ -19,11 +19,11 @@ The Matlab script /preprocessing/science/stressrotation3D' is available for a co
 Right-handed coordinate system required.
 Please, make sure to follow this convention during model/mesh generation!
 
-	z            y					free-surface     North
-            ↑      ↗					        ↑      ↗
-            ↑   ↗					        ↑   ↗
-            ↑ → → → x			=  			↑ → → → East
-           -z						       depth
+z        y         free-surface  North
+↑      ↗           ↑      ↗
+↑   ↗              ↑   ↗
+↑ → → → x	=  ↑ → → → East
+-z                 depth
 
 * Arbitrary fault orientation possible, except a fault in the xy-plane, i.e. parallel to the free surface
 
