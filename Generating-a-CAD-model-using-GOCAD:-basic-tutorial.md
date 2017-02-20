@@ -44,6 +44,7 @@ File > Export > Surface > DXF choose a filename (example test.dxf).
 Now let's convert the DXF file to stl using convertDxf2Stl.py:  
 `convertDxf2Stl.py --isolate test.dxf test.stl`  
 The --isolate option allows isolating each Gocad surface into a different stl 'solid'. Each surface will then be viewed as an different entity by SimModeler.  
+The option --proj allows projecting into a new coordinate system (e.g. --proj EPSG:32646).
 
 # Sanity check
 We can now quickly check that the CAD model is correct, by loading it into SimModeler.  
