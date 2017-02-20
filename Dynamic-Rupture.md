@@ -63,7 +63,7 @@ s_xy (nucleation patch)	= + 81.6 MPa
 s_xx = s_zz = s_xz = s_yz = 0.0 Pa
 ```
 
-For the 30° branch in -y direction we rotate the given stresses by 330° counter clockwise (or 30° clockwise) around the z-axis using the script '/preprocessing/science/stressrotation3D'.
+For the 30° branch in -y direction we rotate the given stresses (in that case they are the same as on the main fault) by 330° counter clockwise (or 30° clockwise) around the z-axis using the script '/preprocessing/science/stressrotation3D'.
 
 **OUTPUT** (to be used in SeisSol's parameter file)
 ```
@@ -72,7 +72,13 @@ s_yy = - 150.62 MPa
 s_xy =  - 16.96 MPa
 s_zz = s_xz = s_yz = 0.0 Pa
 ```
-
+In case of a left-lateral strike slip fault (for example TPV15) the stresses on the main fault are:
+```
+s_yy = - 120 MPa
+s_xy =  - 70 MPa
+s_xy (nucleation patch)	= + 81.6 MPa
+s_xx = s_zz = s_xz = s_yz = 0.0 Pa
+```
 #Friction laws
 ### Linear-Slip Weakening Friction
 ### Rate-and-State Friction
