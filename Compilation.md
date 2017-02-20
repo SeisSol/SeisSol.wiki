@@ -79,13 +79,21 @@ hdf5Dir=$HOME
 ```
 with:
 compileMode - release/debug
+
 ARCH - target architecture
+
 ORDER - convergence order you want to use
+
 generatedKernels - yes/no
+
 netcdfDir - path to netcdf
+
 hdf5Dir - path to hdf5
 
+Get your executable with
+```
 scons -j 32 buildVariablesFile=build/options/supermuc_mac_cluster.py
+```
 
 
 NOTE: SCons will try to detect the correct MPI wrappers. If this fails, you can overwrite the detected wrappers with the variables "mpicc", "mpicxx" and "mpif90".
