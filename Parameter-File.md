@@ -1,3 +1,6 @@
+A parameter file for SeisSol with all possible input parameters, it's default values and a short description can be found in the [parameter file ] (https://github.com/SeisSol/parameter-file/blob/master/parameters.par).
+For detailed information about each section, please see below.
+
 # General Information
 The parameter file in SeisSol is based on the Fortran NAMELIST format. The file is divided into the different sections described below. Each section has a set of configuration parameters that influences the execution of SeisSol. Each configuration parameter can be one of the following:
 * **Integer**
