@@ -66,6 +66,12 @@ D. Installing netCDF
 
 E. Compiling SeisSol
 --------------------
+Get the latest version of SeisSol on git by cloning the whole repository including all submodules:
+```
+git clone --recursive https://github.com/SeisSol/SeisSol.git
+```
+(Don't forget --recursive, otherwise the submodules are not cloned!)
+
 Add the following build variables to the file build/options/supermuc_mac_cluster.py
 ```
 compileMode=release 
