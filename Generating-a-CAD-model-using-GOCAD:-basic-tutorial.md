@@ -50,6 +50,9 @@ The option --proj allows projecting into a new coordinate system (e.g. --proj EP
 We can now quickly check that the CAD model is correct, by loading it into SimModeler.  
 File > Import Discrete Data > select file and click on OK.  
 In Model list, we have a single region and no singled-out surfaces.  
-We can then verify that the model can be meshed using Meshing/ Generate mesh. We can finally inspect the mesh:
-onglet display, check Mesh Stats, then check Aspect Ratio, and see if the maximum aspect ratio has a reasonable value (~20). 
+Model Tab > Remove Small Features: Shortest edge in model should be big in comparison to your smallest mesh size. If not, you can specify a tolerance and have a look at the location of the small features. If they are located in the vicinity of some surface mutual intersection made with Gocad, this stage failed and you have to go back working on your CAD model.  
+If everything was fine in the previous checks proposed, we can make a last verification by meshing coarsely the model using  
+Meshing > Generate mesh. 
+We can finally inspect the mesh:  
+Display tab > check Mesh Stats > then check Aspect Ratio, and see if the maximum aspect ratio has a reasonable value (~20). 
 ![final mesh](https://www.geophysik.uni-muenchen.de/~ulrich/gocadtuto3.png)
