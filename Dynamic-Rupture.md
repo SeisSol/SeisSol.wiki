@@ -28,16 +28,12 @@ z        y         free-surface  North
 ↑ → → → x	=  ↑ → → → East
 -z                 depth
 
-* Arbitrary fault orientation possible, except a fault in the xy-plane, i.e. parallel to the free surface
+* Arbitrary fault orientation possible, **except** a fault in the xy-plane, i.e. parallel to the free surface
 
 * Fault Output is in fault coordinate system
-	* n = normal vector, from + y → - y
-	* s = along-strike vector
-	* d = along-dip vector, pointing in -z direction (downwards)
-
-         nx		           ny					                -sy*nz
-n = ( ny )		s = ( - nx ) * sqrt ( nx^2 + ny^2 )		d = (    	     sx*nz       ) / || d ||
-         nz		           0					          sy*nx - ny*sx	
+	* n = ( nx, ny, nz ).T	normal vector, from + y → - y
+	* s = ( ny, - nx, 0).T * sqrt ( nx^2 + ny^2) along-strike vector
+	* d = (-sy*nz, sx*nz, sy*nx-ny*sx).T / || d || along-dip vector, pointing in -z direction (downwards)
 
 ##Example: Initial stresses for a 60° dipping fault
 Following the SCEC benchmark description of [TPV10](http://scecdata.usc.edu/cvws/download/TPV10_11_Description_v7.pdf) we need to transfer the following initial stresses given in fault coordinates in global coordinates for SeisSol:
