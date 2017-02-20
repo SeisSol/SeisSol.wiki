@@ -1,4 +1,4 @@
-A parameter file for SeisSol with all possible input parameters, it's default values and a short description can be found in the [parameter file ] (https://github.com/SeisSol/parameter-file/blob/master/parameters.par).
+A parameter file for SeisSol with all possible input parameters, its default values and a short description of these values can be found in the [parameter file ] (https://github.com/SeisSol/parameter-file/blob/master/parameters.par).
 For detailed information about each section, please see below.
 
 # General Information
