@@ -9,6 +9,8 @@ The Matlab script '/preprocessing/science/stressrotation3D' is available for a c
 ###Definitions
 
 * Traction = (normal vector)* (stress tensor)
+  * Shear traction in strike direction right (left) lateral: positive (negative)
+  * Shear traction along dip (anti-dip) direction: positive (negative)
 * Normal stress = negative in compression
 * Cohesion = negative
 (acts on shear stress components, encapsulates the effect of pore pressurization)
@@ -39,9 +41,18 @@ n = ( ny )		s = ( - nx ) * sqrt ( nx^2 + ny^2 )		d = (    	     sx*nz       ) / 
 
 ##Example: Initial stresses for a 60° dipping fault
 Following the SCEC benchmark description of [TPV10](http://scecdata.usc.edu/cvws/download/TPV10_11_Description_v7.pdf) we need to transfer the following initial stresses given in fault coordinates in global coordinates for SeisSol:
-1. normal stress = 7378 Pa/m * (downdip-distance) \n
-2. shear stress 
-Assuming the fault plane in xz-plane, dipping 60° in -y-direction we can use the script '/preprocessing/science/stressrotation3D'
+```
+normal stress = - 7378 Pa/m * (meter downdip-distance)
+shear stress = 0.55* (normal stress) = + 4057.9 Pa/m * (meter downdip-distance)
+```
+Assuming the fault plane in xz-plane, dipping 60° in -y-direction we can use the script '/preprocessing/science/stressrotation3D' to rotate the stresses 30° clockwise at the x-axis (considering we look towards +x) to get the full stress tensor in global coordinates:
+```
+s_yy= -  2019.26 Pa/m * (meter downdip-distance)
+s_zz= -  5358.74 Pa/m * (meter downdip-distance)
+s_yz= + 5223.72 Pa/m * (meter downdip-distance)
+s_xx = s_xy = s_xz = 0.0 Pa
+```
+
 #Friction laws
 ### Linear-Slip Weakening Friction
 ### Rate-and-State Friction
