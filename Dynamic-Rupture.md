@@ -76,7 +76,7 @@ In case of a left-lateral strike slip fault (for example TPV15) the stresses on 
 ```
 s_yy = - 120 MPa
 s_xy =  - 70 MPa
-s_xy (nucleation patch)	= + 81.6 MPa
+s_xy (nucleation patch)	= - 81.6 MPa
 s_xx = s_zz = s_xz = s_yz = 0.0 Pa
 ```
 #Friction laws
