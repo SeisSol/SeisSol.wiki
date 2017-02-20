@@ -61,8 +61,9 @@ s_yy = -120 MPa
 s_xy = +70 MPa
 s_xy (nucleation patch)	= +81.6 MPa
 ```
+
+For the 30° branch in -y direction we rotate the given stresses by 330° using the script '/preprocessing/science/stressrotation3D'
 ```
-For the 30° branch in -y direction we rotate the given stresses by 330°
 s_xx = + 30.62 MPa
 s_yy = - 150.62 MPa
 s_xy =  - 16.96 MPa
