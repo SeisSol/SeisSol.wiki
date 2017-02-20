@@ -57,16 +57,19 @@ s_xx = s_xy = s_xz = 0.0 Pa
 Normal and shear stresses in fault coordinate system for strike-slip fault aligned with the x- or y-axis are already in the global coordinates. But if we have additional branches the initial stresses need to be rotated again.
 Following for example the SCEC benchmark description for [TPV14] (http://scecdata.usc.edu/cvws/download/TPV14_15_Description_v08.pdf), the stresses for the right-lateral strike-slip fault in xz-plane are:
 ```
-s_yy = -120 MPa
-s_xy = +70 MPa
-s_xy (nucleation patch)	= +81.6 MPa
+s_yy = - 120 MPa
+s_xy = + 70 MPa
+s_xy (nucleation patch)	= + 81.6 MPa
+s_xx = s_zz = s_xz = s_yz = 0.0 Pa
 ```
 
-For the 30° branch in -y direction we rotate the given stresses by 330° using the script '/preprocessing/science/stressrotation3D'
+For the 30° branch in -y direction we rotate the given stresses by 330° counter clockwise around the z-axis using the script '/preprocessing/science/stressrotation3D'.
+**OUTPUT** (to be used in SeisSol's parameter file)
 ```
 s_xx = + 30.62 MPa
 s_yy = - 150.62 MPa
 s_xy =  - 16.96 MPa
+s_zz = s_xz = s_yz = 0.0 Pa
 ```
 
 #Friction laws
