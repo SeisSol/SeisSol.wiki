@@ -11,6 +11,11 @@ The parameter file in SeisSol is based on the Fortran NAMELIST format. The file 
 * **Path prefix** Path prefixes are similar to paths. However, SeisSol will automatically append a filename extension or other suffixes (e.g. "-fault").
 
 # Sections
+Additional, more detailed information on several section are listed here.
+
+## Equations
+
+## DynamicRupture
 
 ## Discretization
 * **ClusteredLTS**: An integer defining the algorithm used for clustered local time-stepping. `1` means global time-stepping, `2`, `3`, ... defines the multi-rate for the time steps of the clusters. (Default: 0)
