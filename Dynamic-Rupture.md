@@ -8,7 +8,7 @@ The Matlab script /preprocessing/science/stressrotation3D' is available for a co
 
 ###Definitions
 
-* Traction = normal vector n * stress tensor  sxyz
+* Traction = (normal vector)* (stress tensor)
 * Normal stress = negative in compression
 * Cohesion = negative
 (acts on shear stress components, encapsulates the effect of pore pressurization)
@@ -20,7 +20,7 @@ Right-handed coordinate system required.
 Please, make sure to follow this convention during model/mesh generation!
 
 	z            y					free-surface     North
-            ↑      ↗					        ↑        ↗
+            ↑      ↗					        ↑      ↗
             ↑   ↗					        ↑   ↗
             ↑ → → → x			=  			↑ → → → East
            -z						       depth
