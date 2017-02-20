@@ -6,6 +6,10 @@ In particular, the way of importing the CAD model in SimModeler is described in 
 ## Prerequisite
 To be able to properly define the boundary conditions and to be able to export the mesh in the proper format, SimModeler have to be SeisSol customized. In particular your simModeler path should contains the folders attDefs/simSeisSol, attDefs/seisSol.adi, simSeisSol and /export/simSeisSol/. 
 
+## SimModeler version
+We have used so far 3 main versions of SimModeler (3, 4 and 5). Sometimes, quality meshes can be obtained on older version of SimModeler whereas the latest version of SimModeler is not able to get quality meshes (in that case the support of SimModeler is very reactive and helpful). It is then important to notice that smd file created in older versions of SimModeler can be read in all SimModeler versions. On the other hand, smd file from the latest simModeler releases are not backward compatible. Anyway, in most cases, we strongly recommend using the latest version of SimModeler.
+
+
 ## Analysis tab
 tab Analysis > Click twice on "New Case" on the Analysis Attributes panel. give a name. If your SimModeler is set for SeisSol, the solver seisSol should appear in the drop down menu.  
 Select the top surface (several surfaces can be selected by holding Shift), click on the + sign > Boundary conditions > Free Surface. And then on Apply-close (no need to enter a name).  
@@ -33,3 +37,20 @@ Display tab > Region Select > change the Aspect Ratio range and visualize where 
 ## exporting the mesh
 File > Export Analysis > e.g. test.neu  
 In case of a large mesh (several million cells), it is probably quicker to mesh using Pumgen. In this case, before meshing save the model file before meshing, and run the mesher using Pumgen.
+
+#Using PUMgen
+
+PUMgen (https://github.com/TUM-I5/PUML/wiki) is a tool written by S. Rettenberger allowing to mesh, partition and export the mesh file in an efficient netcdf format. We recommand using PUMgen, in particular for large meshes. The meshing is done through SimModeler libraries and the partition through Metis.
+Here is a meshing and partitioning example using PUMgen:  
+`pumgen -s simmodsuite -l SimModelerLib.lic --mesh "Mesh case 1" --analysis "Analysis case 1" test.smd 20 test.20.nc`  
+The Analysis and meshing attributes of the model file test.smd have been first defined using the GUI of SimModeler, as previously presented. In particular, the --mesh and --analysis attributes are set according to the mesh attributes and analysis attributes defined in the mesh and analysis tabs (SimModeler GUI). 20 is the number of partition required. Note it can be convenient to also write the number of partitions in the file name.
+The "Minimum insphere found" output by PUMgen allow you checking the quality of the mesh. Basically, the minimum insphere should be of about 1/10 or more of the minimum mesh size specified. Smaller values will directly impact your time step, and then your simulation time.  
+PUMgen can be used to partition a *.neu file:  
+`pumgen test.neu 2 test.2.nc`  
+or to repartion a netcdf file:  
+`pumgen -s netcdf test.4.nc 20 test.20.nc`  
+Mpirun can be use to speed up the process:  
+`mpirun -n 4 pumgen -s netcdf planar.4.nc 20 planar.20.nc`  
+Note that version < 10 of Simulation Modeling Suite do not support parallel volume meshing.
+
+
