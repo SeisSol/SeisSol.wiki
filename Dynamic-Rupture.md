@@ -17,7 +17,7 @@ The Matlab script '/preprocessing/science/stressrotation3D' is available for a c
 * Reference point = defines dip direction, starting point of the normal vector n pointing towards the fault, at +y
 * Note: SCEC benchmark descriptions define normal stress as positive in compression, opposite to SeisSol 3D convention. 
 
-##Fault geometry
+###Fault geometry
 
 Right-handed coordinate system required.
 Please, make sure to follow this convention during model/mesh generation!
@@ -35,7 +35,7 @@ z        y         free-surface  North
 	* s = ( ny, - nx, 0).T * sqrt ( nx^2 + ny^2) along-strike vector
 	* d = (-sy*nz, sx*nz, sy*nx-ny*sx).T / || d || along-dip vector, pointing in -z direction (downwards)
 
-##Example: Initial stresses for a 60° dipping fault
+###Example: Initial stresses for a 60° dipping fault
 Following the SCEC benchmark description of [TPV10](http://scecdata.usc.edu/cvws/download/TPV10_11_Description_v7.pdf) we need to transfer the following initial stresses given in fault coordinates in global coordinates for SeisSol:
 
 **INPUT** (from tpv10)
@@ -51,6 +51,21 @@ s_yy = -  2019.26 Pa/m * (meter downdip-distance)
 s_zz = -  5358.74 Pa/m * (meter downdip-distance)
 s_yz = + 5223.72 Pa/m * (meter downdip-distance)
 s_xx = s_xy = s_xz = 0.0 Pa
+```
+
+###Example: Initial stresses for a branched fault
+Normal and shear stresses in fault coordinate system for strike-slip fault aligned with the x- or y-axis are already in the global coordinates. But if we have additional branches the initial stresses need to be rotated again.
+Following for example the SCEC benchmark description for [TPV14] (http://scecdata.usc.edu/cvws/download/TPV14_15_Description_v08.pdf), the stresses for the right-lateral strike-slip fault in xz-plane are:
+```
+s_yy = -120 MPa
+s_xy = +70 MPa
+s_xy (nucleation patch)	= +81.6 MPa
+```
+```
+For the 30° branch in -y direction we rotate the given stresses by 330°
+s_xx = + 30.62 MPa
+s_yy = - 150.62 MPa
+s_xy =  - 16.96 MPa
 ```
 
 #Friction laws
