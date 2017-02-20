@@ -37,14 +37,16 @@ z        y         free-surface  North
 
 ##Example: Initial stresses for a 60° dipping fault
 Following the SCEC benchmark description of [TPV10](http://scecdata.usc.edu/cvws/download/TPV10_11_Description_v7.pdf) we need to transfer the following initial stresses given in fault coordinates in global coordinates for SeisSol:
+
+**INPUT** (from tpv10)
 ```
-INPUT (from tpv10)
 normal stress = - 7378 Pa/m * (meter downdip-distance)
 shear stress = 0.55 * (normal stress) = + 4057.9 Pa/m * (meter downdip-distance)
 ```
 Assuming the fault plane in xz-plane, dipping 60° in -y-direction we can use the script '/preprocessing/science/stressrotation3D' to rotate the stresses 30° clockwise at the x-axis (considering we look towards +x) to get the full stress tensor in global coordinates:
+
+**OUTPUT** (to be used in SeisSol's parameter file)
 ```
-OUTPUT (to be used in SeisSol's parameter file)
 s_yy = -  2019.26 Pa/m * (meter downdip-distance)
 s_zz = -  5358.74 Pa/m * (meter downdip-distance)
 s_yz = + 5223.72 Pa/m * (meter downdip-distance)
