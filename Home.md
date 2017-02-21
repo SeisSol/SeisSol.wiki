@@ -19,4 +19,5 @@ Welcome to the SeisSol wiki!
    2. Kinematic sources
        1. [[Standard Rupture Format]]
    3. [[Dynamic Rupture]]
+   4. [[computing time vs order accuracy]]
 8. [[Known Issues]]
