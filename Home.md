@@ -12,7 +12,7 @@ Welcome to the SeisSol wiki!
    2. [[Parameter File]]
    3. [[Environment Variables]]
 6. [[Output]]
-    1. Placing receivers
+    1. [[Placing receivers]]
     2. Postprocessing and Visualization
 7. [[Further documentation]]
    1. [ASAGI](http://www.seissol.org/sites/default/files/asagi.pdf)
