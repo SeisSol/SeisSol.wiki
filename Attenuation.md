@@ -1,3 +1,17 @@
+# General comments
+
+-  Q is measuring the decay of wave amplitude during its propagation in the medium and is physically defined as the ratio of wave energy to the energy dissipated per cycle of oscillation
+- The actual dissipation mechanisms, as scattering,heat generation, frictional losses in the vibrating crystal lattice, etc., "causing Q" can be manifold and do not have to follow similar physics
+- Q is not very frequency dependent over a large range of (lower) frequencies but observations are ambiguous at higher frequencies
+- Common choices are Qs ~ 0.5 Qp and Qs as 40-50*Vs (in km/s) (given Qs = 100-200 for shallow sediments)
+- In damaged fault zones Qs would be expected to be  as low as on the order of 10 - and potentially smear out slip rate on the fault without affecting rupture speeds
+
+# Numerical implementing in SeisSol
+
+- Implementing attenuation in SeisSol follows the ideas of a general Maxwell or Zener body 
+- Each damping mechanism can be parametrized by its own relaxation frequency 
+- It aims at resolving a frequency independent Q with an adequate number of anelastic functions and relaxation frequencies to cover the frequency range under interest. Usually, 3 Maxwell bodies is enough for 5% error.
+
 
 # Compiling
 The attenuation implementation requires libxsmm. To install it:  
@@ -17,6 +31,12 @@ https://github.com/SeisSol/SeisSol/blob/master/preprocessing/science/Viscoelasti
 
 # Additionnal parameters
 
+The relaxation frequencies are logarithmically equispaced, i.e. *log(w<sub>i+1</sub>)-log(w<sub>i</sub>) = constant*. In the parameter file one has to give a frequency ratio of maximum to minimum frequency and a central frequency. For example, in the case of 3 mechanisms the following relations define the relaxation frequencies:  
+*w<sub>2</sub> = FreqCentral*  
+*log(w<sub>3</sub>)-log(w<sub>2</sub>) = log(w<sub>2</sub>) - log(w<sub>1</sub>)*  
+*w<sub>3</sub> / w<sub>1</sub> = FreqRatio*  
+Outside of the frequency band *w<sub>1</sub> - w<sub>3</sub>*, Q goes to infinity, yielding elastic behaviour.
+
 + Inside the parameter file of Seissol  
 `Anelasticity=1`  
 `nMechanisms = 3`  
@@ -31,7 +51,7 @@ https://github.com/SeisSol/SeisSol/blob/master/preprocessing/science/Viscoelasti
 `100.       ! Frequency Ratio`  
 `1 2670.0 3.203812032e10 3.204375936e10 69.3 155.9 !rho, mu, lambda, Qp, Qs`  
 
-# hard coded in ini_model.f90
+# Hard-coded in ini_model.f90
 
 example
 
@@ -54,7 +74,7 @@ example
            MaterialVal(:,3) = EQN%lambda
         ENDIF
 
-# hard coded in readpar.f90
+# Hard-coded in readpar.f90
 
 example  
 
