@@ -51,7 +51,7 @@ Outside of the frequency band *w<sub>1</sub> - w<sub>3</sub>*, Q goes to infinit
 `100.       ! Frequency Ratio`  
 `1 2670.0 3.203812032e10 3.204375936e10 69.3 155.9 !rho, mu, lambda, Qp, Qs`  
 
-# Hard-coded attenuation parameters
+# Hard-coded attenuation model
 Another approach is to add an attenuation model in the source code directly (in case we don't have specified layers in the mesh or just want to apply a layer-independent attenuation model)
 example (in ini_model.f90)
 
