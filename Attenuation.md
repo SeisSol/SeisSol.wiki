@@ -31,29 +31,29 @@ https://github.com/SeisSol/SeisSol/blob/master/preprocessing/science/Viscoelasti
 
 # Additionnal parameters
 
-The relaxation frequencies are logarithmically equispaced, i.e. *log(w<sub>i+1</sub>)-log(w<sub>i</sub>) = constant*. In the parameter file one has to give a frequency ratio of maximum to minimum frequency and a central frequency. For example, in the case of 3 mechanisms the following relations define the relaxation frequencies:  
+The relaxation frequencies have to be logarithmically equispaced, i.e. *log(w<sub>i+1</sub>)-log(w<sub>i</sub>) = constant*. In the parameter file one has to give a frequency ratio of maximum to minimum frequency and a central frequency. For example, in the case of 3 mechanisms the following relations define the relaxation frequencies:  
 *w<sub>2</sub> = FreqCentral*  
 *log(w<sub>3</sub>)-log(w<sub>2</sub>) = log(w<sub>2</sub>) - log(w<sub>1</sub>)*  
 *w<sub>3</sub> / w<sub>1</sub> = FreqRatio*  
 Outside of the frequency band *w<sub>1</sub> - w<sub>3</sub>*, Q goes to infinity, yielding elastic behaviour.
 
-+ Inside the parameter file of Seissol  
++ Inside the parameter file of SeisSol in the '&equations' section we have to add the following specifications:
 `Anelasticity=1`  
 `nMechanisms = 3`  
 `FreqCentral=2.5 `  
 `FreqRatio=100`  
 `MaterialFileName = test.def`  
 
-+ Additionnal material file (here test.def)  
++ The material file (here test.def) is optional. Here we can assign the material values rho, mu, lambda, as well as Qp and Qs for each layer of the mesh (specified by the mesher).
 `1          !number of layers`  
 `3          ! Mechanisms`  
 `2.5        ! Central frequency`  
 `100.       ! Frequency Ratio`  
 `1 2670.0 3.203812032e10 3.204375936e10 69.3 155.9 !rho, mu, lambda, Qp, Qs`  
 
-# Hard-coded in ini_model.f90
-
-example
+# Hard-coded attenuation parameters
+Another approach is to add an attenuation model in the source code directly (in case we don't have specified layers in the mesh or just want to apply a layer-independent attenuation model)
+example (in ini_model.f90)
 
         if (EQN%Anelasticity.EQ.1) THEN
            DO iElem=1, MESH%nElem
