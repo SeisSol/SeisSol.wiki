@@ -16,7 +16,8 @@ If the points of the cloud share the same coordinates along a row or a column, t
 #CAD model generation in GOCAD
 Now let's combine all these data into a CAD model using GOCAD.  
 Launch Gocad and create a new project. Use the default modules. Change Depth to meters, and Depth axis to Upwards.
-Don't specify the coordinates system. We prefer to projected our CAD model (if necessary) just before inputing it to the mesher (using convertDxf2Stl.py).  
+Don't specify the coordinates system. Projecting is done using the python scripts. When creating the surfaces, many scripts have a "--proj" option. In addition, the script projTs.py also allows projecting gocad ts files. Using projected data in Gocad (as opposed to lat/lon/depth data) seems to help the software generating high quality intersections.
+ 
 File > Import > Gocad Objects and select the two surfaces (fault.ts and topography.ts) and the pl file.  
 ![objects in gocad](https://www.geophysik.uni-muenchen.de/~ulrich/gocadtuto1.png)
 
@@ -37,13 +38,21 @@ Surface > New > 2 curves parts > select a name, choose a number of level (e.g. 4
 Here is the resulting model:
 ![alternative side](https://www.geophysik.uni-muenchen.de/~ulrich/gocad_alternative.png)
 
-# Exporting and converting to stl
-Now the triangulation of all surfaces of the CAD model is conforming, and we can export the CAD surface in a DXF format.
+##A third option for creating the side surface 
+If a projection has been already done on the topography surface, then the border of the surface are probably not any more straights, and the previous method may not be applicable any more. In such a situation, we can still create a tube from the border of the topography, and cut it at the required depth. 
+Curve > New > Borders > all, use surface topography to create curve ctopo.  
+Surface > New > Builds in Forms/Tube, choose an name, curve 'ctopo', dir expension along z -80e3, number of level 8(for example), uncheck 'Dissociate vertices'.  
+To trim the tube at the requested depth, we export the curve ctopo in a pl file (File > Export > Gocad ASCII >ctopo.pl) and we use the script ChangeDepthPl.py:  
+`python ChangeDepthPl.py ctopo.pl ctopo_new.pl --depth 60e3`  
+Then we import ctopo_new.pl into the project, create the bottom surface of the box from it (using Surface > New > Closed Curved). We can then intersected this new surface with the tube, and remove the part of the tube below the bottom box surface.  
 
-File > Export > Surface > DXF choose a filename (example test.dxf).  
-Now let's convert the DXF file to stl using convertDxf2Stl.py:  
-`convertDxf2Stl.py --isolate test.dxf test.stl`  
-The --isolate option allows isolating each Gocad surface into a different stl 'solid'. Each surface will then be viewed as an different entity by SimModeler.  
+# Exporting and converting to stl
+Now the triangulation of all surfaces of the CAD model is conforming, and we can export the CAD surface in a ts format.
+
+File > Export > Gocad ASCII > choose a filename (example test.ts).  
+Now let's convert the ts file to stl using convertTs2Stl.py:  
+`convertTs2Stl.py test.ts`  
+The --merged option merges all surfaces in a single stl 'solid'. If not set, each Gocad surface will be isolated into a different stl 'solid'. Each surface will then be viewed as an different entity by SimModeler.  
 The option --proj allows projecting into a new coordinate system (e.g. --proj EPSG:32646).
 
 # Sanity check
