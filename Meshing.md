@@ -38,7 +38,7 @@ Display tab > Region Select > change the Aspect Ratio range and visualize where 
 File > Export Analysis > e.g. test.neu  
 In case of a large mesh (several million cells), it is probably quicker to mesh using Pumgen. In this case, before meshing save the model file before meshing, and run the mesher using Pumgen.
 
-#Using PUMgen
+# Using PUMgen
 
 PUMgen (https://github.com/TUM-I5/PUML/wiki) is a tool written by S. Rettenberger allowing to mesh, partition and export the mesh file in an efficient netcdf format. We recommand using PUMgen, in particular for large meshes. The meshing is done through SimModeler libraries and the partition through Metis.
 Here is a meshing and partitioning example using PUMgen:  
@@ -53,4 +53,9 @@ Mpirun can be use to speed up the process:
 `mpirun -n 4 pumgen -s netcdf planar.4.nc 20 planar.20.nc`  
 Note that version < 10 of Simulation Modeling Suite do not support parallel volume meshing.
 
-
+## Partionning with PUMgen for LTS  
+When using Local time stepping, the partition has to take into account that there are different time steps, i.e. small elements are more expensive than big elements. When using ClusteredLTS=2, an adapted partition is obtained using the -v 2 option of PUMgen (compiled from the lts_weights branch). Example:  
+`pumgen -v 2 test.neu 2 test.2.nc`  
+The dynamic rupture cells are more expensive than the normal cells. This can be accounted for using option '--dr-to-cell-ratio 1'.  
+Finally, the cell time step depends on its material properties. Then, if the medium is heterogeneous, the partitioning can me improved by taking the velocity model into account. The [following commit](https://github.com/TUM-I5/PUML/commit/ecf51964eb81ee7d721bbb2e89b88f9a85493104) gives a good example for inserting a custom velocity model into PUMgen. The velocity-model can then be invoked in pumgen using the velocity-model option:  
+`poe pumgen --dr-to-cell-ratio 1 -v 2 --velocity-model sumatra1223 -s netcdf test.32.nc 32 newmesh.32.nc`
