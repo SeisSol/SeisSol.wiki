@@ -14,6 +14,7 @@ Welcome to the SeisSol wiki!
 6. [[Output]]
     1. [[Placing receivers]]
     2. Postprocessing and Visualization
+    3. [[Wave field output]]
 7. [[Further documentation]]
    1. [ASAGI](http://www.seissol.org/sites/default/files/asagi.pdf)
    2. Kinematic sources
