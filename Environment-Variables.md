@@ -5,7 +5,17 @@ SeisSol can be tuned with several environment variables:
 The wave field and fault output use the [XdmfWriter](https://github.com/TUM-I5/XdmfWriter). Tuning variables for the [XdmfWriter](https://github.com/TUM-I5/XdmfWriter) are listed in the corresponding [wiki](https://github.com/TUM-I5/XdmfWriter/wiki).
 
 ## Asynchronous Output
-In addition to the variables in SeisSol, the [ASYNC](https://github.com/TUM-I5/ASYNC) library provides some tuning variables listed in the [wiki](https://github.com/TUM-I5/ASYNC/wiki).
+In addition to the variables in SeisSol, the [ASYNC](https://github.com/TUM-I5/ASYNC) library provides some tuning variables listed in the [wiki](https://github.com/TUM-I5/ASYNC/wiki).  
+### Typical example
+We want to run a 130 nodes job. We dedicate 2 nodes for writing the asynchronous outputs, the remaining 128 nodes for computing. We then use a mesh partitioned in 128 regions. In our batch file, we write the following environment variables:
+
+`export ASYNC_MODE=MPI`  
+`export ASYNC_MPI_COPY=1`  
+`export ASYNC_GROUP_SIZE=64`  
+`export XDMFWRITER_ALIGNMENT=8388608`  
+`export XDMFWRITER_BLOCK_SIZE=8388608`  
+
+Note that in the current implementation, at least 2 output nodes have to be used.
 
 # Checkpointing
 
