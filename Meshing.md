@@ -58,4 +58,4 @@ When using Local time stepping, the partition has to take into account that ther
 `pumgen -v 2 test.neu 2 test.2.nc`  
 The dynamic rupture cells are more expensive than the normal cells. This can be accounted for using option '--dr-to-cell-ratio 1'.  
 Finally, the cell time step depends on its material properties. Then, if the medium is heterogeneous, the partitioning can me improved by taking the velocity model into account. The [following commit](https://github.com/TUM-I5/PUML/commit/ecf51964eb81ee7d721bbb2e89b88f9a85493104) gives a good example for inserting a custom velocity model into PUMgen. The velocity-model can then be invoked in pumgen using the velocity-model option:  
-`poe pumgen --dr-to-cell-ratio 1 -v 2 --velocity-model sumatra1223 -s netcdf test.32.nc 32 newmesh.32.nc`
+`pumgen --dr-to-cell-ratio 1 -v 2 --velocity-model sumatra1223 -s netcdf test.32.nc 32 newmesh.32.nc`
