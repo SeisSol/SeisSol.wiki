@@ -33,7 +33,20 @@ Note that in the current implementation, at least 2 output nodes have to be used
 
 # Optimal environment variables on SuperMuc
 
-## phase 2
+## Phase 1
+Add the following lines prior to invoking SeisSol in your batch file:  
+export MP_SINGLE_THREAD=no  
+export OMP_NUM_THREADS=16  
+export MP_TASK_AFFINITY=core:$OMP_NUM_THREADS  
+
+Hyperthreading is not efficient on this machine. SeisSol has to be compiled without commThread ='yes'.
+
+## Phase 2
+### For order up to 5 (included)
+use the same environement variables as for phase 1, but with 28 threads.
+
+### For higher orders
+
 Add the following lines prior to invoking SeisSol in your batch file:  
 
 export MP_SINGLE_THREAD=no  
@@ -42,12 +55,3 @@ export KMP_AFFINITY=compact,granularity=thread
 export MP_PE_AFFINITY=no  
 
 There are 28 CPU on 1 core, but we use hyperthreading. 2 threads are used for communications. SeisSol has to be compiled with commThread ='yes'.
-
-## phase 1
-Add the following lines prior to invoking SeisSol in your batch file:  
-export MP_SINGLE_THREAD=no  
-export OMP_NUM_THREADS=16  
-export MP_TASK_AFFINITY=core:$OMP_NUM_THREADS  
-
-Hyperthreading is not efficient on this machine. SeisSol has to be compiled without commThread ='yes'.
-
