@@ -16,7 +16,7 @@ Welcome to the SeisSol wiki!
     2. Postprocessing and Visualization
     3. [[Wave field output]]
 7. [[Further documentation]]
-   1. [ASAGI](http://www.seissol.org/sites/default/files/asagi.pdf)
+   1. [[ASAGI]]
    2. Kinematic sources
        1. [[Standard Rupture Format]]
    3. [[Dynamic Rupture]]
