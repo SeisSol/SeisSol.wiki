@@ -13,7 +13,7 @@ First, we construct triangulated surfaces from the structured point clouds using
 If the points of the cloud share the same coordinates along a row or a column, then the -NX option can be ommited  
 `python createGOCADTSurfNXNY.py ScecRoughFault.dat fault.ts`  
 
-#CAD model generation in GOCAD
+# CAD model generation in GOCAD
 Now let's combine all these data into a CAD model using GOCAD.  
 Launch Gocad and create a new project. Use the default modules. Change Depth to meters, and Depth axis to Upwards.
 Don't specify the coordinates system. Projecting is done using the python scripts. When creating the surfaces, many scripts have a "--proj" option. In addition, the script projTs.py also allows projecting gocad ts files. Using projected data in Gocad (as opposed to lat/lon/depth data) seems to help the software generating high quality intersections.
@@ -31,14 +31,14 @@ Surface > New > Builds in Forms/Tube, choose an name, curve 'bottom', dir expens
 Tools > cut > mutual cut among surfaces > select side surface, fault and topography.
 Tools > Part > delete selection : click on the portion of the fault surface higher than the topography. Then on the part of the side surface  higher than the topography.
 
-##Alternative way of Creating the side surface  
+## Alternative way of Creating the side surface  
 Sometimes the mutual intersection of Gocad does not work properly (in particular when the intersection curve passes close to triangle edges on both surfaces). Then the surfaces to be intersected have to be manually adjusted, for example by switching triangles (Tools > Triangle > Switch 2 triangles), to allow the intersection to work properly. Alternatively, a different way of generating the surface could be considered. For instance the side surfaces can be generated from the 2 curves bordering the topography and the bottom surface:  
 Curve > New > Borders > all, use surface topography to create curve ctopo.
 Surface > New > 2 curves parts > select a name, choose a number of level (e.g. 4) and click on both curves.  
 Here is the resulting model:
 ![alternative side](https://www.geophysik.uni-muenchen.de/~ulrich/gocad_alternative.png)
 
-##A third option for creating the side surface 
+## A third option for creating the side surface 
 If a projection has been already done on the topography surface, then the border of the surface are probably not any more straights, and the previous method may not be applicable any more. In such a situation, we can still create a tube from the border of the topography, and cut it at the required depth. 
 Curve > New > Borders > all, use surface topography to create curve ctopo.  
 Surface > New > Builds in Forms/Tube, choose an name, curve 'ctopo', dir expension along z -80e3, number of level 8(for example), uncheck 'Dissociate vertices'.  
