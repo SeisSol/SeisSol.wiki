@@ -37,7 +37,7 @@ B. Installing SCons
 C. Installing HDF5
 ------------------
 
-0. (wget http://www.hdfgroup.org/ftp/HDF5/releases/hdf5-1.8.11/src/hdf5-1.8.11.tar.bz2)
+0. (wget https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.8/hdf5-1.8.11/src/hdf5-1.8.11.tar.bz2)
 1. tar -xaf hdf5-1.8.11.tar.bz2
 2. cd hdf5-1.8.11 
 3. CC=mpiicc FC=mpiifort ./configure --enable-parallel --prefix=$HOME --with-zlib --disable-shared --enable-fortran
@@ -52,7 +52,7 @@ C. Installing HDF5
 D. Installing netCDF
 --------------------
 
-0. (wget https://www.unidata.ucar.edu/downloads/netcdf/ftp/netcdf-4.3.0.tar.gz)
+0. (wget ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-4.4.1.1.tar.gz)
 1. tar -xaf netcdf-4.3.0.tar.gz
 2. cd netcdf-4.3.0
 3. CPPFLAGS=-I$HOME/include LDFLAGS=-L$HOME/lib CC=mpiicc ./configure --enable-shared=no --prefix=$HOME
