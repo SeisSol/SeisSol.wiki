@@ -26,11 +26,34 @@ A typical use of the parametrisation through xml file could be:
 `pumgen -s simmodsuite -l SimModelerLib.lic --xml  meshAttributes.xml test.smd 2 test.2.nc`  
 To determine which surface correspond to which id, the simple way of proceeding is to use SimModeler GUI. Another option could be using the `--prbfc` option of PUMgen to probe the coordinates of the model's faces. Here is an example of output:
 
-`Wed Jul 12 10:51:42, Info:  There are 2 polygons and 4 points on model face 5 , e.g.: `  
-`Wed Jul 12 10:51:42, Info:  Polygon 0 has the following points: 0 1 2 `  
-`Wed Jul 12 10:51:42, Info:   Point 0 : ( 60000 , -60000 , -60000 ) `  
-`Wed Jul 12 10:51:42, Info:   Point 1 : ( -60000 , -60000 , -60000 ) `  
-`Wed Jul 12 10:51:42, Info:   Point 2 : ( 60000 , 60000 , -60000 ) `  
+> Thu Jul 13 16:33:15, Info:  There are 2 regions in the model  
+Thu Jul 13 16:33:15, Info:  There are 8 faces on model region 1 :  
+Thu Jul 13 16:33:15, Info:  1  
+Thu Jul 13 16:33:15, Info:  4  
+Thu Jul 13 16:33:15, Info:  8  
+Thu Jul 13 16:33:15, Info:  2  
+Thu Jul 13 16:33:15, Info:  11  
+Thu Jul 13 16:33:15, Info:  3  
+Thu Jul 13 16:33:15, Info:  5  
+Thu Jul 13 16:33:15, Info:  6  
+Thu Jul 13 16:33:15, Info:  There are 5 faces on model region 2 :  
+Thu Jul 13 16:33:15, Info:  6  
+Thu Jul 13 16:33:15, Info:  11  
+Thu Jul 13 16:33:15, Info:  9  
+Thu Jul 13 16:33:15, Info:  10  
+Thu Jul 13 16:33:15, Info:  7  
+Thu Jul 13 16:33:15, Info:  Face information:  
+Thu Jul 13 16:33:15, Info:  There are 1403 polygons and 959 points on model face 1 , e.g.:  
+Thu Jul 13 16:33:15, Info:  Polygon 0 has the following points: 0 1 2  
+Thu Jul 13 16:33:15, Info:   Point 0 : ( 6.14593e+06 , -3.9368e+06 , -20000 )  
+Thu Jul 13 16:33:15, Info:   Point 1 : ( 6.14624e+06 , -3.93588e+06 , -20000 )  
+Thu Jul 13 16:33:15, Info:   Point 2 : ( 6.14719e+06 , -3.93609e+06 , -18893.5 )  
+Thu Jul 13 16:33:15, Info:  There are 10148 polygons and 6241 points on model face 2 , e.g.:  
+Thu Jul 13 16:33:15, Info:  Polygon 0 has the following points: 0 1 2  
+Thu Jul 13 16:33:15, Info:   Point 0 : ( 6.20001e+06 , -3.86484e+06 , -22000.1 )  
+Thu Jul 13 16:33:15, Info:   Point 1 : ( 6.19832e+06 , -3.86431e+06 , -22970.5 )  
+Thu Jul 13 16:33:15, Info:   Point 2 : ( 6.19901e+06 , -3.86362e+06 , -22966.8 )
+
 
 Finally, note that with the xml option, PUMgen can also take a stl file as an input. If used in combination with the `--prbfc` option of PUMgen, it is then theorically possible to completely avoid using the GUI of SimModeler.
 
