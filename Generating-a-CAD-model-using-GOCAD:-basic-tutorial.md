@@ -1,11 +1,11 @@
 # Input files
-The input files used in this tutorial are in the folder:  
-https://github.com/SeisSol/SeisSol/tree/master/preprocessing/meshing/GocadRelatedScripts/ExampleFiles  
-and the python scripts used are in the folder:  
-https://github.com/SeisSol/SeisSol/tree/master/preprocessing/meshing/GocadRelatedScripts  
 
-Two dat files contain the structured point clouds representing the topographic layer and the fault.
-The pl file (Gocad ASCII File format) describes 2 manually set curves used for defining the model extend.
+The python scripts used in this tutorial are in the folder [preprocessing/meshing/GocadRelatedScripts](https://github.com/SeisSol/SeisSol/tree/master/preprocessing/meshing/GocadRelatedScripts/ExampleFiles):  
+and the input files in [ExampleFiles](https://github.com/SeisSol/SeisSol/tree/master/preprocessing/meshing/GocadRelatedScripts).
+
+
+Two *.dat files contain the structured point clouds representing the topographic layer and the fault.
+The *.pl file (Gocad ASCII File format) describes 2 manually set curves used for defining the model extend.
 
 # Triangulating structured point clouds
 First, we construct triangulated surfaces from the structured point clouds using createGOCADTSurfNXNY.py  
@@ -18,7 +18,7 @@ Now let's combine all these data into a CAD model using GOCAD.
 Launch Gocad and create a new project. Use the default modules. Change Depth to meters, and Depth axis to Upwards.
 Don't specify the coordinates system. Projecting is done using the python scripts. When creating the surfaces, many scripts have a "--proj" option. In addition, the script projTs.py also allows projecting gocad ts files. Using projected data in Gocad (as opposed to lat/lon/depth data) seems to help the software generating high quality intersections.
  
-File > Import > Gocad Objects and select the two surfaces (fault.ts and topography.ts) and the pl file.  
+File > Import > Gocad Objects and select the two surfaces (fault.ts and topography.ts) and the *.pl file.  
 ![objects in gocad](https://www.geophysik.uni-muenchen.de/~ulrich/gocadtuto1.png)
 
 ## Creating the bottom and sides surfaces  
