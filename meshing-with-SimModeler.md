@@ -1,10 +1,10 @@
 
 The meshing workflow is presented through a simple example, by meshing the CAD model obtained on this page:  
 https://github.com/SeisSol/SeisSol/wiki/Generating-a-CAD-model-using-GOCAD:-basic-tutorial.  
-In particular, the way of importing the CAD model in SimModeler is described in the aforementioned tutorial.
+The created stl -file is imported via File > Import Discrete Data.
 
 # Prerequisite
-To be able to properly define the boundary conditions and to be able to export the mesh in the proper format, SimModeler have to be SeisSol customized. In particular your simModeler path should contains the folders attDefs/simSeisSol, attDefs/seisSol.adi, simSeisSol and /export/simSeisSol/. 
+To be able to properly define the boundary conditions and to be able to export the mesh in the proper format, SimModeler have to be SeisSol customized. In particular your SimModeler path should contains the folders attDefs/simSeisSol, attDefs/seisSol.adi, simSeisSol and /export/simSeisSol/. 
 
 # SimModeler version
 We have used so far 3 main versions of SimModeler (3, 4 and 5). Sometimes, quality meshes can be obtained on older version of SimModeler whereas the latest version of SimModeler is not able to get quality meshes (in that case the support of SimModeler is very reactive and helpful). It is then important to notice that smd file created in older versions of SimModeler can be read in all SimModeler versions. On the other hand, smd file from the latest simModeler releases are not backward compatible. Anyway, in most cases, we strongly recommend using the latest version of SimModeler.
