@@ -9,7 +9,7 @@ createGOCADTSurf.py allows creating surfaces based on structured grid of points.
 # A simple tutorial
 [[generating a CAD model using GOCAD: basic tutorial]]
 
-# adapting the CAD model resolution
+# Adapting the CAD model resolution
 
 ## Using SimModeler
 Nowadays, high resolution topographic and bathymetric data are most of the time available. Processing this large amount of data can really be a challenge. For example in Gocad, intersecting such surface with other surfaces can be time consuming and error prone. To overcome these kind of difficulties, an idea is to coarsen the meshed topography where a fine resolution is not necessary. For further details: [[Remeshing the topography]]. The same procedure can be also useful when the intersection between 2 surfaces fails in gocad. In fact, remeshing one of the surfaces can make easier the intersection in Gocad. In such a case, all surface already intersected with the surface that we want to remesh have to be exported to SimModeler. The mesh attributed "Use Discrete Geometry Mesh" and "No mesh" have to be assigned to these surfaces. This will ensure that the border nodes of the remesh surface keep unaffected by the remeshing.
