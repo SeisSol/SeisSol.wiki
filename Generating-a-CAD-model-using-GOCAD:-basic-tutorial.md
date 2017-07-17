@@ -1,6 +1,6 @@
 # Input files
 
-The python scripts used in this tutorial are in the folder [preprocessing/meshing/GocadRelatedScripts](https://github.com/SeisSol/SeisSol/tree/master/preprocessing/meshing/GocadRelatedScripts/ExampleFiles):  
+The python scripts used in this tutorial are in the folder [preprocessing/meshing/GocadRelatedScripts](https://github.com/SeisSol/SeisSol/tree/master/preprocessing/meshing/GocadRelatedScripts/ExampleFiles)
 and the input files in [ExampleFiles](https://github.com/SeisSol/SeisSol/tree/master/preprocessing/meshing/GocadRelatedScripts).
 
 
