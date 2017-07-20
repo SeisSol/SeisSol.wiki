@@ -17,3 +17,5 @@ Nowadays, high resolution topographic and bathymetric data are most of the time 
 ## Alternative using Gocad
 It can occur that the procedure described in [[Remeshing the topography]] is not applicable. For example if a first model with fine topography has been compiled, and we want to extend it without starting from scratch. In this case, an alternative procedure can be used: [[adapting the CAD model resolution using Gocad]].
 
+# Dealing with intersection artefacts
+[[Manually fixing an intersection in Gocad]]
