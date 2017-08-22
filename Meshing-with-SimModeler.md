@@ -34,6 +34,6 @@ Meshing tab > Generate Mesh
 Display tab > Mesh Stats > check Aspect Ratio > look at extreme value and results spreads.  
 Display tab > Region Select > change the Aspect Ratio range and visualize where are the badly shaped elements. If they are related to some geometric features of the CAD model (e.g. narrow layers, shallow dipping fault) then the CAD model should be modified to allow meshes of better quality.
 
-# exporting the mesh
+# Exporting the mesh
 File > Export Analysis > e.g. test.neu  
 In case of a large mesh (several million cells), it is probably quicker to mesh using Pumgen. In this case, before meshing save the model file before meshing, and run the mesher using Pumgen.
