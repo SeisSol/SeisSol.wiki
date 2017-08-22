@@ -1,3 +1,8 @@
+The following help pages describe how to build a structural model with Gocad.
+
+# A simple tutorial
+[[generating a CAD model using GOCAD: basic tutorial]]
+
 # Useful scripts
  https://github.com/SeisSol/SeisSol/tree/master/preprocessing/meshing/GocadRelatedScripts  
 These python scripts are useful for creating the surfaces used in the CAD model. They are documented (try -h option).
@@ -5,9 +10,6 @@ These python scripts are useful for creating the surfaces used in the CAD model.
 
 ## Complementary information on the scripts
 createGOCADTSurf.py allows creating surfaces based on structured grid of points. The lines (resp. the colums) of the point cloud should share constant ordinates (resp. abscissa). The number of nodes on a line (resp. on a column) should not necessary be constant, contrary to createGOCADTSurf_NXNY.py. This script is used for creating the Sumatra fault in the EGU Sumatra setup.
-
-# A simple tutorial
-[[generating a CAD model using GOCAD: basic tutorial]]
 
 # Adapting the CAD model resolution
 
