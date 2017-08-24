@@ -6,6 +6,7 @@ In order to run SeisSol, you need to first install:
 - Intel Compiler (icc/icpc/ifort) Suite (GCC support can be added manually)
 - Some MPI implementation
 - Metis for partitioning
+- Libxsmm package for small matrix multiplications
 
 A. Inital Adjustments to .bashrc
 --------------------------------
@@ -21,6 +22,7 @@ A. Inital Adjustments to .bashrc
     export LD_LIBRARY_PATH=$HOME/lib:$HOME/lib64:$LD_LIBRARY_PATH
     export EDITOR=vi
     export SCONS_LIB_DIR=$HOME/lib64/scons-2.2.0/
+    export PATH=$HOME/../libxsmm/bin:$PATH
     ```
 
 
@@ -63,8 +65,15 @@ D. Installing netCDF
 5. make install
 6. cd ..
 
+E. Installing Libxsmm
+---------------------
 
-E. Compiling SeisSol
+0. git clone https://github.com/hfp/libxsmm
+1. cd libxsmm
+2. make generator
+3. add libxsmm/bin to path
+
+F. Compiling SeisSol
 --------------------
 Get the latest version of SeisSol on git by cloning the whole repository including all submodules:
 ```
