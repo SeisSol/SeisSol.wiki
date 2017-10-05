@@ -22,7 +22,8 @@
 
 # Asynchronous output
 
-Some MPI versions have issues with threads and I/O. This can lead to crashes when using the asynchronous output.
-A simple workaround is to use the POSIX backend of the XDMF writer, this is compiling SeisSol without HDF5.
+Some MPI versions have issues with threads and I/O. The MPI-IO implementation is either not threadsafe or to strict when it comes to locking. This can lead to crashes or deadlocks when using the asynchronous output.
+A simple workaround is to use the POSIX back-end of the XDMF writer, this is compiling SeisSol without HDF5.
+For checkpointing one should also switch to POSIX or SIONlib.
 
 
