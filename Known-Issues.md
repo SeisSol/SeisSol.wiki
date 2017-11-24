@@ -26,4 +26,7 @@ Some MPI versions have issues with threads and I/O. The MPI-IO implementation is
 A simple workaround is to use the POSIX back-end of the XDMF writer, this is compiling SeisSol without HDF5.
 For checkpointing one should also switch to POSIX or SIONlib.
 
+# easi and Intel/16.0
+
+Using Intel/16.0 on supermuc, we observed some bugs in the fault stress initialization (you can see the inprint of some partitions in the initial stress). The bugs are not showing off with latest Intel/17.0 module.
 
