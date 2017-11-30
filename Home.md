@@ -10,7 +10,8 @@ Welcome to the SeisSol wiki!
 5. [[Invoking SeisSol]]
    1. [[Configuration]]
    2. [[Parameter File]]
-   3. [[Environment Variables]]
+   3. [[easi]]
+   4. [[Environment Variables]]
 6. [[Output]]
     1. [[Placing receivers]]
     2. Postprocessing and Visualization
