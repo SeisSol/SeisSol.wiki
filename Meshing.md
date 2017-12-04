@@ -9,7 +9,9 @@ SeisSol has recently gained in flexibility and user-friendliness through a new m
 Previously, SeisSol used a netcdf mesh format which contained the partitioning of the mesh, which was computed using a preprocessing algorithm. This netcf format was then partition-dependent. In addition, the velocity model was required when partitioning for local time stepping, which was source of complexity. As a consequence, we have now switched to a non-partioned xdmf mesh format, which is more flexible and lighter. Partitioning is now done during simulation. Note that an optimized partitioning for local time stepping is not yet available on the 'master' branch, but only on the 'easi' branch, which is our current development branch (that we strongly encourage to use). The workflow allowing generating partitionned mesh in the older netcdf format is described here: [[meshing partionning with PUMgen (deprecated)]]. Note that netcdf can be easily converted to the new mesh format using PUMGen.
 
 
-## introduction
+
+
+## PUMGen
 
 PUMGen (https://github.com/SeisSol/PUMGen/wiki) is a tool for creating and exporting meshes in an efficient xdmf file. We recommand using PUMGen, in particular for large meshes. The meshing is done through SimModeler libraries and the partition through Metis.
 Here is a basic example of use:  
@@ -26,5 +28,13 @@ Mpirun can be use to speed up the process:
 `mpirun -n 4 pumgen -s netcdf test.nc test`  
 Note that version < 10 of Simulation Modeling Suite do not support parallel volume meshing.
 
+# Parametrizing PUMGen with a xml file
 
+The parametrisation of meshing and analysis attributes using the GUI of SimModeler can be tedious, particularly for heavy models (>Gb smd file, with finely sampled topography or fault surface) or when running parametric studies with different meshes or mesh attributes. The 'xml' branch of PUMGen offers a way to tag surfaces with the correct boundary condition, and to set the various mesh attributes using a xml file. In addition, this allows keeping track of the meshing parameters in a small ASCII file. A typical xml file can be found here:  
+https://github.com/TUM-I5/PUML/blob/drlts/XmlExample/meshAttributes.xml  
+A typical use of the parametrisation through xml file could be:  
+`pumgen -s simmodsuite -l SimModelerLib.lic --xml meshAttributes.xml test.smd test`  
+
+To determine which surface correspond to which id, the simple way of proceeding is to use SimModeler GUI. Another option could be using the --prbfc option of PUMgen to probe the coordinates of the model's faces.
+Finally, note that with the xml option, PUMgen can also take a stl file as an input. If used in combination with the --prbfc option of PUMGen, it is then theorically possible to completely avoid using the GUI of SimModeler (yet, the import from stl of SimModeler lib does not seem to be working properly to date).
 
