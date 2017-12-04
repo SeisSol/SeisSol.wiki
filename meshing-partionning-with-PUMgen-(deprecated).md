@@ -1,8 +1,7 @@
-# meshing with the GUI of SimModeler
+The material on this page is deprecated: SeisSol now uses an new unpartionned mesh format, partitionning being done during simulation. Yet, optimized partitionning for local time stepping is not implemented on the 'master' branch, but only on the 'easi' branch, which is our current developpement branch. As a consequence, the meshing/partionning  workflow with PUMgen can still be of interest and is therefore on this wiki. 
 
-https://github.com/SeisSol/SeisSol/wiki/meshing-with-SimModeler
 
-# Using PUMgen
+# Introduction
 
 PUMgen (https://github.com/TUM-I5/PUML/wiki) is a tool written by S. Rettenberger allowing to mesh, partition and export the mesh file in an efficient netcdf format. We recommand using PUMgen, in particular for large meshes. The meshing is done through SimModeler libraries and the partition through Metis.  
 Here is a meshing and partitioning example using PUMgen:  
@@ -55,7 +54,7 @@ Thu Jul 13 16:33:15, Info:   Point 1 : ( 6.19832e+06 , -3.86431e+06 , -22970.5 )
 Thu Jul 13 16:33:15, Info:   Point 2 : ( 6.19901e+06 , -3.86362e+06 , -22966.8 )
 
 
-Finally, note that with the xml option, PUMgen can also take a stl file as an input. If used in combination with the `--prbfc` option of PUMgen, it is then theorically possible to completely avoid using the GUI of SimModeler.
+Finally, note that with the xml option, PUMgen can also take a stl file as an input. If used in combination with the `--prbfc` option of PUMgen, it is then theorically possible to completely avoid using the GUI of SimModeler (yet, the import from stl of SimModeler lib does not seem to be working properly to date).
 
 ## Partionning with PUMgen for LTS  
 When using Local time stepping, the partition has to take into account that there are different time steps, i.e. small elements are more expensive than big elements. When using ClusteredLTS=2, an adapted partition is obtained using the -v 2 option of PUMgen (compiled from the lts_weights branch). Example:  
