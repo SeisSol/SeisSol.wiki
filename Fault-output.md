@@ -1,6 +1,6 @@
 # Introduction
 
-Two types of outputs are available for imaging the rupture. The rupture characteristics can be assessed at a set of location, using ASCII receiver files, or over all the whole fault using files that can be opened in paraview. Threads or nodes can be dedicated to write this latter output (see [[asynchronous output]]), but it is usually not necessary. The type of output to generate is specified in the DynamicRupture namelist:  
+Two types of outputs are available for imaging the rupture. The rupture characteristics can be assessed at a set of location, using ASCII receiver files, or over all the whole fault using files that can be opened in paraview. Threads or nodes can be dedicated to write this latter output  (see [asynchronous output](https://github.com/SeisSol/SeisSol/wiki/Environment-Variables#asynchronous-output)), but it is usually not necessary. The type of output to generate is specified in the DynamicRupture namelist:  
 
 > &DynamicRupture  
 > OutputPointType = 4  
