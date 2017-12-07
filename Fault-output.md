@@ -27,9 +27,13 @@ This output is parametrized by the Elementwise namelist, example:
 > printIntervalCriterion = 2  ! 1=iteration, 2=time  
 > printtimeinterval_sec = 1.0  
 > OutputMask = 1 1 1 1 1 1 1 1 1 1 1 !described herafter    
-> refinement_strategy = 2  
+> refinement_strategy = 1 or 2  
 > refinement = 1  
 > /  
+
+If refinement = 0, one triangle is outputted for each mesh cell. The unknowns are evaluated at the center of each cell. refinement = 1 subdivides each triangle, into 3 or 4 subtriangles depending on the refinement_strategy. if refinement_strategy=1 splits each triangle into 3 triangles, sharing the triangle barycenter as a node. 
+if refinement_strategy=2, triangles are split into 4 triangles. Higher refinement would further subdivide each subtriangle.
+
 
 
 # iOutputMask
