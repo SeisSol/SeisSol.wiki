@@ -63,3 +63,14 @@ Output is generated every printtimeinterval (local) time step. Using this output
 
 same as for paraview output.
 
+# Additional Ascii output
+Magnitude and Moment rate can be enabled in the DynamicRupture namelist. The rupture front can also be outputted at every gauss points by enabling RF_output_on. 
+
+> &DynamicRupture  
+> magnitude_output_on = 1  
+> RF_output_on = 0  
+> energy_rate_output_on =1  
+> /
+
+Each compute node write its own Ascii file, so the files have to be postprocessed after SeisSol run. The energy rate outputs (including moment rate) are combined using [this script](https://github.com/Thomas-Ulrich/SeisSol/blob/master/postprocessing/science/concatenate_EnF_t.py) (use -h for all available options).
+
