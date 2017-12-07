@@ -10,6 +10,9 @@ Ascii receivers are enabled using the namelist output. Here is a commented examp
 > iOutputMask = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1  
 > /  
 
+If pickDtType = 2, output is generated every N time steps, where N is set by pickdt. If pickDtType = 1, output is generated every pickdt second.
+
+
 receivers.dat is an ascii file describing the receivers coordinates in the form:
 > x1 y1 z1  
 > x2 y2 z2  
@@ -20,5 +23,5 @@ iOutputMask, described [here](https://github.com/SeisSol/SeisSol/wiki/Wave-field
 
 
 
-# Free-surface receivers
+# Placing free-surface receivers
 Placing receivers on the free-surface requires special care when a realistic topography is used. The procedure to move receivers exactly to the surface is described [here](https://github.com/SeisSol/Meshing/tree/master/place_receivers).
