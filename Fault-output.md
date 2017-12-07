@@ -11,16 +11,6 @@ Two types of outputs are available for imaging the rupture. The rupture characte
 4 : paraview file  
 5 : both  
 
-# Ascii fault receivers
-
-The output is parametrized by the Pickpoint namelist, example:  
-> &Pickpoint  
-> printtimeinterval = 1  
-> OutputMask = 1 1 1 1 1 1 1 1 1 1 1 !described herafter    
-> nOutpoints = 24  
-> PPFileName = 'fault_receivers.dat'  
-> /  
-
 # paraview output
 This output is parametrized by the Elementwise namelist, example: 
 > &Elementwise  
@@ -55,4 +45,21 @@ iOutputMask allow visualizing only part of the unknown. The unknown can be switc
 > 10 **RT**: rupture time  
 > 11 **DS**: only with LSW, time at which ASl>D_c  
 
+
+# Ascii fault receivers
+
+The output is parametrized by the Pickpoint namelist, example:  
+> &Pickpoint  
+> printtimeinterval = 1  
+> OutputMask = 1 1 1 1 1 1 1 1 1 1 1 !described herafter    
+> nOutpoints = 24  
+> PPFileName = 'fault_receivers.dat'  
+> /  
+## printtimeinterval
+
+Output is generated every printtimeinterval (local) time step. Using this output with local time stepping may results in differently sampled receiver files.
+
+## iOutputMask
+
+same as for paraview output.
 
