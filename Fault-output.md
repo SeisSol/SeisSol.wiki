@@ -31,12 +31,16 @@ This output is parametrized by the Elementwise namelist, example:
 > refinement = 1  
 > /  
 
+## printIntervalCriterion
+
+If printIntervalCriterion = 1, output is generated every N time steps, where N is set by printInterval. This option only works with Global time stepping. If printIntervalCriterion = 2, output is generated every printtimeinterval_sec.
+
+## refinement
+
 If refinement = 0, one triangle is outputted for each mesh cell. The unknowns are evaluated at the center of each cell. refinement = 1 subdivides each triangle, into 3 or 4 subtriangles depending on the refinement_strategy. if refinement_strategy=1 splits each triangle into 3 triangles, sharing the triangle barycenter as a node. 
 if refinement_strategy=2, triangles are split into 4 triangles. Higher refinement would further subdivide each subtriangle.
 
-
-
-# iOutputMask
+## iOutputMask
 
 iOutputMask allow visualizing only part of the unknown. The unknown can be switched off or on by changing the corresponding bit in the iOutputMask array.
 > 1 **SRs** and **SRd**: slip rates in strike and dip direction  
