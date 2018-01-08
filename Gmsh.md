@@ -4,12 +4,12 @@ Contrary to SimModeler, it can build geometric models from scratch. It is partic
 https://github.com/SeisSol/SeisSol/tree/master/preprocessing/meshing/gmsh_example  
 The purpose of this tutorial is not to explain all functions of gmsh, but to describe the features useful for setting a model and getting a mesh for SeisSol.
 
-#coarsening the mesh
+# coarsening the mesh
 
 the Attractor Field feature is used to coarsen the mesh away from the fault. As it requires a "Ruled Surface", we define an artificial "Ruled Surface" used only for that feature. The rate of coarsening is defined empirically by combining a linear increase of the mesh size in the near field and a quadratic increase in the far size. Example:  
 `Field[2].F = Sprintf("0.1*F1 +(F1/5.0e3)^2 + %g", lc_fault);`
 
-#boundary conditions
+# boundary conditions
 The free-surface (resp. dynamic rupture, resp. absorbing) boundary conditions are set using Physical Surfaces 101 (resp. 103, resp. 105). The volumes should also be put into Physical Volume to be exported into the mesh.Here is an example from tpv33:  
 `Physical Surface(101) = {252, 258, 260, 262};`  
 `Physical Surface(105) = {242, 244, 246, 248, 250, 254, 256};`  
