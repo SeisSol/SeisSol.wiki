@@ -4,7 +4,12 @@ The wavefield can be written in a hdf5 file, in order to visualize it in paravie
 
 # Refinement
 
-Using the default configuration, the average values of the unknown on each cell are outputted. Higher order information can be visualized using the refinement parameter. If refinement=1 each element in subdivided in 4 subcells. 
+0 (default): Refinement is disabled, i.e. only one cell is outputted for each element.  
+1: Refinement strategy is Face Extraction :  4 subcells per cell  
+2: Refinement strategy is Equal Face Area : 8 subcells per cell  
+3: Refinement strategy is Equal Face Area and Face Extraction : 32 subcells per cell  
+The unknowns are always evaluated at the centre of the subcell.  
+
 
 # iOutputMask
 
