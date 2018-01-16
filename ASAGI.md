@@ -12,7 +12,7 @@ example on SuperMuc:
 `export CC=mpicc`  
 `mkdir build`  
 `cd build`  
-`cmake ..-DCMAKE_INSTALL_PREFIX=.`  
+`cmake ../ -DCMAKE_INSTALL_PREFIX=$HOME/<folder-to-ASAGI>/build/`  
 `make`  
 `make install`
 
