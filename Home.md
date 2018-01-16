@@ -24,5 +24,6 @@ Welcome to the SeisSol wiki!
        1. [[Standard Rupture Format]]
    3. [[Dynamic Rupture]]
    4. [[Computing time vs order of accuracy]]
-   5. [[Attenuation]]
+   5. [[Performance measurement]] 
+   6. [[Attenuation]]
 8. [[Known Issues]]
