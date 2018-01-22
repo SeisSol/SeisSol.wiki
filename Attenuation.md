@@ -12,6 +12,9 @@
 - Each damping mechanism can be parametrized by its own relaxation frequency 
 - It aims at resolving a frequency independent Q with an adequate number of anelastic functions and relaxation frequencies to cover the frequency range under interest. Usually, 3 Maxwell bodies is enough for 5% error.
 
+# Known issues
+
+- The current implementation is working with dynamic rupture and global time stepping but **may crash with dynamic rupture and local time stepping**.
 
 # Compiling
 The attenuation implementation requires libxsmm. To install it:  
@@ -37,24 +40,50 @@ The relaxation frequencies have to be logarithmically equispaced, i.e. *log(w<su
 *w<sub>3</sub> / w<sub>1</sub> = FreqRatio*  
 Outside of the frequency band *w<sub>1</sub> - w<sub>3</sub>*, Q goes to infinity, yielding elastic behaviour.
 
-+ Inside the parameter file of SeisSol in the '&equations' section we have to add the following specifications:
+## easi branch
+
+Add Inside the parameter file of SeisSol, in the '&equations' section (frequencies values to be adapted to the source frequency content):  
+`FreqCentral=2.5`    
+`FreqRatio=100`  
+
+The spatial variation of Qs and Qp are defined with easi in the MaterialFileName. Here is an example of easi file, in which Qs and Qp are directly related to the shear wave speed Vs:
+
+```cpp
+!ASAGI
+file: ../material/vmodel_500.nc
+parameters: [rho, mu, lambda]
+var: data
+components: !FunctionMap
+  map:
+    rho:    return rho;
+    mu:     return mu;
+    lambda: return lambda;
+    Qs:     return 0.1 * sqrt(mu/rho);
+    Qp:     return 0.2 * sqrt(mu/rho);
+```  
+
+
+## master branch
+
++ Add Inside the parameter file of SeisSol, in the '&equations' section:  
 `Anelasticity=1`  
 `nMechanisms = 3`  
 `FreqCentral=2.5 `  
 `FreqRatio=100`  
 `MaterialFileName = test.def`  
 
-+ The material file (here test.def) is optional. Here we can assign the material values rho, mu, lambda, as well as Qp and Qs for each layer of the mesh (specified by the mesher).
++ The material file (here test.def) is optional. Here we can assign the material values rho, mu, lambda, as well as Qp and Qs for each layer of the mesh (specified by the mesher).  
 `1          !number of layers`  
 `3          ! Mechanisms`  
 `2.5        ! Central frequency`  
 `100.       ! Frequency Ratio`  
 `1 2670.0 3.203812032e10 3.204375936e10 69.3 155.9 !rho, mu, lambda, Qp, Qs`  
 
-# Hard-coded attenuation model
+### Hard-coded attenuation model (master branch)
 Another approach is to add an attenuation model in the source code directly (in case we don't have specified layers in the mesh or just want to apply a layer-independent attenuation model)
 example (in ini_model.f90)
 
+```fortran
         if (EQN%Anelasticity.EQ.1) THEN
            DO iElem=1, MESH%nElem
               MaterialTmp(:) = EQN%MODEL(1,:)
@@ -73,11 +102,12 @@ example (in ini_model.f90)
            MaterialVal(:,2) = EQN%mu
            MaterialVal(:,3) = EQN%lambda
         ENDIF
+```
 
-# Hard-coded in readpar.f90
+### Hard-coded in readpar.f90 (master branch)
 
 example  
-
+```fortran
     CASE(XXX)
       if (EQN%Anelasticity.EQ.1) THEN
       logInfo0(*) 'Material properties are read from file : ', TRIM(EQN%MaterialFileName)
@@ -110,3 +140,4 @@ example
         logInfo0(*) ' mu = ', EQN%mu       ! (2)
         logInfo0(*) ' lambda = ', EQN%lambda   ! (3)
       endif
+```
