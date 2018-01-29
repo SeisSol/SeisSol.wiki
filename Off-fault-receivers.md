@@ -25,3 +25,9 @@ iOutputMask, described [here](https://github.com/SeisSol/SeisSol/wiki/Wave-field
 
 # Placing free-surface receivers
 Placing receivers on the free-surface requires special care when a realistic topography is used. The procedure to move receivers exactly to the surface is described [here](https://github.com/SeisSol/Meshing/tree/master/place_receivers).
+
+## compiling place_receivers on supermuc
+
+`module load netcdf/mpi`  
+`export PKG_CONFIG_PATH=$NETCDF_BASE/lib/pkgconfig/:$PKG_CONFIG_PATH`  
+`scons`  
