@@ -2,7 +2,7 @@ Welcome to the SeisSol wiki!
 
 1. [[Introduction]]
 2. [[Compilation]]
-3. [[First run]]
+3. [[A first example]]
 4. Structural models
    1. [[CAD models]]
    2. [[Meshing]]
