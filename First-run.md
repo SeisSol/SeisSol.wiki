@@ -3,18 +3,18 @@ We assume that you have successfully compiled SeisSol with the options `parallel
 
 # Setup
 * Follow the steps 1. - 4. from the [[configuration documentation|configuration]].
-* Download the [parameter file and additional setup files](https://syncandshare.lrz.de/dl/fiDpNHEU5ECMkWMbDGYRPfYE/common.zip) and unzip them in your launch directory.
+* Download the [parameter file and additional setup files](https://syncandshare.lrz.de/getlink/fi7qqT79zTmLAGKCDkGoCXFG/tpv33.tar.gz) and untar them in your launch directory, herafter named `launch_SeisSol`.
 * Download the mesh [binary file](https://syncandshare.lrz.de/getlink/fi72mQiszp6vSs7qN8tdZJf9/tpv33_gmsh) and the associated [xml file](https://syncandshare.lrz.de/getlink/fiEi52Xiwwqkf2sNpTrCHjhw/tpv33_gmsh.xdmf) and store them in `launch_SeisSol`.   
 **Optional:** For performance reasons, we suggest that you store the mesh file in a scratch file system (if one is available at your cluster) and create symbolic links in your launch directory (e.g. `ln -s <path/to/tpv33_gmsh> launch_SeisSol/tpv33_gmsh;`). You may not see a huge difference in this small test case but for larger meshes, this is the recommended strategy.
-* Copy the parameter template to `launch_SeisSol/parameters.par`: `cp launch_SeisSol/parameters.template launch_SeisSol/parameters.par`
-* Edit the parameter file:
-  * Replace `MESH_BASE_NAME_TAG` with `'tpv33_gmsh'` (including the quotation marks and assuming that you named the mesh file `tpv33_gmsh.neu`)
-  * Replace `MESH_FORMAT_TAG` with `'Gambit3D-fast'` (including the quotation marks)
-  * Replace `OUTPUT_FORMAT_TAG` with `10` (this will disable wave field output; receivers will still be written)
 * Create the output directory: `mkdir launch_SeisSol/output`. For the output files it might also be beneficial to store them in a scratch file system. In this case, create the output directory in your scratch file system and a symbolic link `launch_SeisSol/output` to this directory.
 
 # Execution
-To execute SeisSol, change to the `launch_SeisSol` directory and run `OMP_NUM_THREADS=<threads> mpiexec  -np <n> ./SeisSol_<configuration> parameters.par`. `<configuration>` depends on your compilation setting. `<n>` is the number of processes and should be either 8, 16 or 32 depending on the partition file you are using. `<threads>` is the number of OpenMP threads per process.  
+To execute SeisSol, change to the `launch_SeisSol` directory and run:  
+`OMP_NUM_THREADS=<threads> mpiexec  -np <n> ./SeisSol_<configuration> parameters_<branch>.par`, where:  
+* `<configuration>` depends on your compilation setting (e.g. SeisSol_release_generatedKernels_dsnb_hybrid_none_9_4 for a Sandy Bridge architecture and order 4 accuracy in space and time).  
+* `<n>` is the number of processes/ the number of partition used. 
+* `<threads>` is the number of OpenMP threads per process (we usually use the number of CPU per core).    
+* `<branch>`: here we provide 2 parameters files, one for the master branch and one of the easi (developement) branch. We recommand to use the easi setup and branch. The parameter file for the easi branch relies on the new easi parameter files (*.yaml files) for setting up these properties. On the other hand, the parameter file for the master branch call fortran routines hardcoded in SeisSol to set the material and fault properties (in src/Physics/ ini_model.f90 and ini_model_DR.f90). If the master branch is used, the DGPATH file should be updated.   
 **Hint:** Depending on the system you are using, the MPI launcher might be different from `mpiexec` (e.g. `mpiexec.hydra`).
 
 # Result verification
