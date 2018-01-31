@@ -12,13 +12,13 @@ Welcome to the SeisSol wiki!
    2. [[Parameter File]]
    3. [[easi]]
    4. [[Environment Variables]]
-6. [[Output]]
+6. Output
     1. [[Fault output]]
     3. [[Free-surface output]]
     4. [[Off-fault receivers]]
     5. Postprocessing and Visualization
     5. [[Wave field output]]
-7. [[Further documentation]]
+7. Further documentation
    1. [[ASAGI]]
    2. Kinematic sources
        1. [[Standard Rupture Format]]
