@@ -11,7 +11,7 @@
 
 # Installation
 
-* **The build process fail because of missing files.**
+* **The build process fails because of missing files.**
   SeisSol requires some external libraries which are integrated via git submodules. For some of the libraries it is important to have the correct version (e.g. the XMDF Writer) because of changes in the interface of the library. If you clone the submodules with git, you should always get the correct version. However, downloading the SeisSol and its submodules directly from the Github homepage might result in an incorrect combination of versions.
 
 * **The parallel SCons build fails when Scalasca is enabled.**
