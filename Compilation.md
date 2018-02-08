@@ -83,15 +83,15 @@ git clone --recursive https://github.com/SeisSol/SeisSol.git
 
 Add the following build variables to the file build/options/supermuc_mac_cluster.py
 ```
-compileMode=release 
-parallelization=hybrid 
-arch=$ARCH 
-order=$ORDER 
-generatedKernels=yes 
-netcdf=yes 
-netcdfDir=$HOME 
+compileMode='release' 
+parallelization='hybrid' 
+arch='$ARCH' 
+order='$ORDER' 
+generatedKernels='yes' 
+netcdf='yes' 
+netcdfDir='$HOME' 
 hdf5='yes'
-hdf5Dir=$HOME
+hdf5Dir='$HOME'
 ```
 with:
 compileMode - release / debug
