@@ -3,7 +3,7 @@
 -  Q is measuring the decay of wave amplitude during its propagation in the medium and is physically defined as the ratio of wave energy to the energy dissipated per cycle of oscillation
 - The actual dissipation mechanisms, as scattering,heat generation, frictional losses in the vibrating crystal lattice, etc., "causing Q" can be manifold and do not have to follow similar physics
 - Q is not very frequency dependent over a large range of (lower) frequencies but observations are ambiguous at higher frequencies
-- Common choices are Qs ~ 0.5 Qp and Qs as 40-50*Vs (in km/s) (given Qs = 100-200 for shallow sediments)
+- Common choices are Qs ~ 0.5 Qp and Qs as 40-50*Vs (in km/s) (e.g. Olsen et al., 2009)(given Qs = 100-200 for shallow sediments)
 - In damaged fault zones Qs would be expected to be  as low as on the order of 10 - and potentially smear out slip rate on the fault without affecting rupture speeds
 
 # Numerical implementing in SeisSol
