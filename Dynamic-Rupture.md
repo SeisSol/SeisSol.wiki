@@ -2,11 +2,11 @@ SeisSol is verified for a wide range of dynamic rupture problems (Pelties
 et al. 2014): it is possible to use branched faults, dipping fault geometries and
 laboratory-derived constitutive laws such as the rate-and-state friction law.
 
-#Sign conventions
+## Sign conventions
 The following definitions regarding fault and stress orientation are convention. The initial stresses need to be given in the global coordinate system. 
 The Matlab script '/preprocessing/science/stressrotation3D' is available for a correct rotation of initial stress values on arbitrary orientated faults.
 
-###Definitions
+### Definitions
 
 * Traction = (normal vector)* (stress tensor)
   * Shear traction in strike direction right (left) lateral: positive (negative)
@@ -17,7 +17,7 @@ The Matlab script '/preprocessing/science/stressrotation3D' is available for a c
 * Reference point = defines dip direction, starting point of the normal vector n pointing towards the fault, at +y
 * Note: SCEC benchmark descriptions define normal stress as positive in compression, opposite to SeisSol 3D convention. 
 
-###Fault geometry
+### Fault geometry
 
 Right-handed coordinate system required.
 Please, make sure to follow this convention during model/mesh generation!
@@ -35,7 +35,7 @@ z        y         free-surface  North
 	* s = ( ny, - nx, 0).T * sqrt ( nx^2 + ny^2) along-strike vector
 	* d = (-sy*nz, sx*nz, sy*nx-ny*sx).T / || d || along-dip vector, pointing in -z direction (downwards)
 
-###Example 1: Initial stresses for a 60° dipping fault
+### Example 1: Initial stresses for a 60° dipping fault
 Following the SCEC benchmark description of [TPV10](http://scecdata.usc.edu/cvws/download/TPV10_11_Description_v7.pdf) we need to transfer the following initial stresses given in fault coordinates in global coordinates for SeisSol:
 
 **INPUT** (from tpv10)
@@ -79,6 +79,6 @@ s_xy =  - 70 MPa
 s_xy (nucleation patch)	= - 81.6 MPa
 s_xx = s_zz = s_xz = s_yz = 0.0 Pa
 ```
-#Friction laws
+# Friction laws
 ### Linear-Slip Weakening Friction
 ### Rate-and-State Friction
