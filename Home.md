@@ -26,4 +26,5 @@ Welcome to the SeisSol wiki!
    4. [[Computing time vs order of accuracy]]
    5. [[Performance measurement]] 
    6. [[Attenuation]]
+   7. [[2018 Student Cluster Competition]]
 8. [[Known Issues]]
