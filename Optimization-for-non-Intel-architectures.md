@@ -52,7 +52,7 @@ The file `build/generated_code/gemms.cpp` contains your generated kernels and al
 Running cxxtest tests (96 tests)..........................................OK!
 ```
 
-Now you may finally evaluate your performance by writing a job script for your cluster. Here, we are going to use the SLURM script
+Now you may finally evaluate your performance by writing a job script for your cluster. Here, we are going to use the following LoadLeveler script for [SuperMUC Phase 2](https://www.lrz.de/services/compute/supermuc/systemdescription/):
 ```bash
 #!/bin/bash
 #@ wall_clock_limit = 00:30:00
@@ -76,3 +76,21 @@ export KMP_AFFINITY="compact,granularity=thread"
 
 ./build/bin/seissol_proxy 100000 100 all
 ```
+The proxy application delivers the following information:
+```
+time for seissol proxy              : 17.757648
+GFLOPS (non-zero) for seissol proxy : 146.865083
+GFLOPS (hardware) for seissol proxy : 422.893843
+```
+Hence, we are already at 43 % of peak performance (@ 2.2 GHz). However, remember that we used dense GEMM routines instead of sparse GEMM routines. Hence, the actual work done is better measured by time or by non-zero GFLOPS.
+
+# Performance comparison
+We compare the performance obtained by noarch, yaa, and hsw on a dual-socket Xeon E5-2697:
+
+| arch   | time [s] | NZ-GFLOPS | HW-GFLOPS |
+| ------ | -------- | --------- | --------- |
+| noarch | 78.7     | 33        | 92        |
+| yaa    | 17.8     | 147       | 423       |
+| hsw    | 10.8     | 240       | 554       |
+
+To summarise, using MKL already gave us a huge speed-up of 4.4 in comparison to noarch. However, using a specialized code generator like libxsmm in combination with auto-tuning we get another speed-up of 1.6.
