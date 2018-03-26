@@ -5,7 +5,7 @@ In this tutorial, we are going to show how to replace the calls to libxsmm by a 
 # A simple code generator in bash
 During the build process, SeisSol calls the program `libxsmm_gemm_generator` in order to generate optimized GEMM routines, where the term GEMM is borrowed from the BLAS level 3 routine with the same name. This generator application requires up to 17 command line arguments, which are described in [libxsmm's documentation](https://libxsmm.readthedocs.io/en/latest/libxsmm_be/#generator-driver).
 
-As a first step, we create bash script which mimics the interface of libxsmm and creates calls to cblas_dgemm:
+As a first step, we create a bash script which mimics the interface of libxsmm and creates calls to cblas_dgemm:
 
 ```bash
 #!/bin/bash
