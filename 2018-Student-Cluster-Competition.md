@@ -2,4 +2,6 @@ This is the documentation specific for the [2018 Student Cluster Competition](ht
 
 ## Building, running, and optimizing SeisSol
 * [[Compilation]]
+* [[A first example]]
 * [[Optimization for non Intel architectures]]
+* [Example setups](https://github.com/SeisSol/Examples)
