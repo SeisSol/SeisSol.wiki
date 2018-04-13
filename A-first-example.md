@@ -3,7 +3,7 @@ We assume that you have successfully compiled SeisSol with the options `parallel
 
 # Setup
 * Follow the steps 1. - 3. from the [[configuration documentation|configuration]].
-* Download the [parameter file and additional setup files](https://github.com/SeisSol/SeisSol/tree/master/examples/tpv33) and put them in your launch directory, hereafter named `launch_SeisSol`.
+* Download the [parameter file and additional setup files](https://github.com/SeisSol/Examples/tree/master/tpv33) and put them in your launch directory, hereafter named `launch_SeisSol`.
 * Download the mesh [binary file](https://syncandshare.lrz.de/getlink/fi72mQiszp6vSs7qN8tdZJf9/tpv33_gmsh) and the associated [xml file](https://syncandshare.lrz.de/getlink/fiEi52Xiwwqkf2sNpTrCHjhw/tpv33_gmsh.xdmf) and store them in `launch_SeisSol`.   
 **Optional:** For performance reasons, we suggest that you store the mesh file in a scratch file system (if one is available at your cluster) and create symbolic links in your launch directory (e.g. `ln -s <path/to/tpv33_gmsh> launch_SeisSol/tpv33_gmsh;`). You may not see a huge difference in this small test case but for larger meshes, this is the recommended strategy.
 * Create the output directory: `mkdir launch_SeisSol/output`. For the output files it might also be beneficial to store them in a scratch file system. In this case, create the output directory in your scratch file system and a symbolic link `launch_SeisSol/output` to this directory.
