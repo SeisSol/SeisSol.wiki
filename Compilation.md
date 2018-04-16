@@ -92,6 +92,8 @@ netcdf='yes'
 netcdfDir='$HOME' 
 hdf5='yes'
 hdf5Dir='$HOME'
+metis = 'yes'
+metisDir='$HOME'
 ```
 with:
 compileMode - release / debug
