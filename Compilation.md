@@ -92,6 +92,7 @@ netcdf='yes'
 netcdfDir='$HOME' 
 hdf5='yes'
 hdf5Dir='$HOME'
+#additionally for puml mesh format
 metis = 'yes'
 metisDir='$HOME'
 ```
@@ -103,6 +104,7 @@ ORDER - convergence order you want to use
 generatedKernels - yes/no
 netcdfDir - path to netcdf
 hdf5Dir - path to hdf5
+metisDir - path to metis
 
 Get your executable with
 ```
