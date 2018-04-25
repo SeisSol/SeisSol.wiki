@@ -1,6 +1,8 @@
 # Introduction
 
 easi is a library for the Easy Initialization of model parameters in three (or less) dimensional domains.
+For compiling it with SeisSol switch to the easi branch (git checkout easi) and make sure that you have the latest version of all submodules (git submodule update).
+The compilation requires cmake and gcc (for example on supermuc:module load cmake gcc)
 
 # Easi Documentation
 
