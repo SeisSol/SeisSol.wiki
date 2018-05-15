@@ -66,7 +66,7 @@ Connection URL: cs://i20r01c02s09:11111
 Accepting connection(s): i20r01c02s09:11111
 ```
 your pvserver is up and running and ready to connect.
-Check your running job with `llu``to get the complete ID of the leading compute node your job is running on, e.g. `i20r01c02s09ib`.
+Check your running job with `llu`to get the complete ID of the leading compute node your job is running on, e.g. `i20r01c02s09ib`.
 
 # D. Setup remote visualization
 If you have already used remote visualization of LRZ you can find a file `.vis_job.ll` in your home directory. Open it and modify it to use Intel MPI. It should look like this:
@@ -117,6 +117,7 @@ module load mpi.intel paraview/5.2.0
 unset I_MPI_DEVICE
 ```
 Start the paraview client with `vglrun paraview`.
-Klick on `connect` and enter a new server. The host must be the leading compute node from above, in this example it is `i20r01c02s09ib`. The port is `11111`. When you hit the connect button in the menu, you should have access to all the resources you asked you in your job script and are ready to open your data.
+Klick on `connect` and enter a new server. The host must be the leading compute node from above, in this example it is `i20r01c02s09ib`. The port is `11111`. 
+When you hit the connect button in the menu, you should have access to all the resources you asked you in your job script and are ready to open your data.
 
 
