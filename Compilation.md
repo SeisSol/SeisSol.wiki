@@ -23,6 +23,9 @@ A. Inital Adjustments to .bashrc
     export EDITOR=vi
     export SCONS_LIB_DIR=$HOME/lib64/scons-2.2.0/
     export PATH=$HOME/../libxsmm/bin:$PATH
+    #This 2 lines have been suggested by @yzs981130 (not sure they are really necessary)
+    export C_INCLUDE_PATH=$HOME/include:$C_INCLUDE_PATH 
+    export CPLUS_INCLUDE_PATH=$HOME/include:$CPLUS_INCLUDE_PATH
     ```
 
 
