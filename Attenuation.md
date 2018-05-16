@@ -12,9 +12,9 @@
 - Each damping mechanism can be parametrized by its own relaxation frequency 
 - It aims at resolving a frequency independent Q with an adequate number of anelastic functions and relaxation frequencies to cover the frequency range under interest. Usually, 3 Maxwell bodies is enough for 5% error.
 
-# Known issues
+# Local time stepping and CFL
 
-- The current implementation is working with dynamic rupture and global time stepping but **may crash with dynamic rupture and local time stepping**.
+Using attenuation and local time stepping (LTS) seems to strongly impact the stability. The CFL might need to be strongly decrease to recover stability. As an illustration, an order 3 elastic calculation was able to run with a CFL of 0.8 using LTS. To run the same calculation with attenuation, we had to decrease the CFL to 0.2, which basically removed most of the speed up of the LTS.
 
 # Compiling
 The attenuation implementation requires libxsmm. To install it:  
