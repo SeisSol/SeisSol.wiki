@@ -16,7 +16,7 @@ Welcome to the SeisSol wiki!
     1. [[Fault output]]
     3. [[Free-surface output]]
     4. [[Off-fault receivers]]
-    5. Postprocessing and Visualization
+    5. [[Postprocessing and Visualization]]
     5. [[Wave field output]]
 7. Further documentation
    1. [[ASAGI]]
