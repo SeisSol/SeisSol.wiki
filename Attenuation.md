@@ -14,7 +14,9 @@
 
 # Local time stepping and CFL
 
-Using attenuation and local time stepping (LTS) seems to strongly impact the stability. The CFL might need to be strongly decrease to recover stability. As an illustration, an order 3 elastic calculation was able to run with a CFL of 0.8 using LTS. To run the same calculation with attenuation, we had to decrease the CFL to 0.2, which basically removed most of the speed up of the LTS.
+Using attenuation and local time stepping (LTS) seems to strongly impact the stability. The CFL might need to be strongly decreased to recover stability. This may remove most of the speed-up of the LTS. Examples:   
+* Two order 3 elastic simulations (different meshes) could run with a CFL of 0.8 using LTS. The CFL had to be decreased to 0.15 (resp. 0.2) for a stable run using LTS and attenuation.
+* Using one of the two previous meshes, an order 5 elastic simulations could run with a CFL of 0.6 using LTS. The CFL had to be decreased to 0.3 for a stable run using LTS and attenuation.
 
 # Compiling
 The attenuation implementation requires libxsmm. To install it:  
