@@ -1,17 +1,7 @@
 To visualize the output of SeisSol, you can use ParaView with parallel rendering servers to distribute the workload.
 This chapter documents how to achieve this on the SuperMUC cluster. For other clusters, the approach might be similar.
 
-## A. Connect to the VPN network of LRZ
-If you are a student or scientific researcher at TUM you should already have access to the LRZ VPN. See https://www.lrz.de/services/netz/mobil/vpn/ for details on how to establish a VPN connection from your device.
-
-## B. Connect to one of the computer pools of the chair Informatics 5
-In order to get a static IP address you should login to one of the computers of the chair via ssh:
-```
-ssh -l username hpcsccs5.sccs.ws.lrz.de
- ```
-Of course you must have access to it, so please contact one of the employees at the chair if this isn't the case.
-
-## C. Login to SuperMUC and start the pvservers
+## A. Login to SuperMUC and start the pvservers
 Everything is now setup to connect to the SuperMUC via
 ```
 ssh -Y hw.supermuc.lrz.de -l username
@@ -67,8 +57,8 @@ Accepting connection(s): i20r01c02s09:11111
 your pvserver is up and running and ready to connect.
 Check your running job with `llu` to get the complete ID of the leading compute node your job is running on, e.g. `i20r01c02s09ib`.
 
-## D. Setup remote visualization
-If you have already used remote visualization of LRZ you can find a file `.vis_job.ll` in your home directory. Open it and modify it to use Intel MPI. It should look like this:
+## B. Setup remote visualization
+If you have already used remote visualization of LRZ you can find a file `.vis_job.ll` in your home directory. Open it and modify it to use Intel MPI, i.e. set `#@ job_type = MPICH` instead of `#@ job_type = parallel`. It should look like this:
 ```
 #!/bin/bash
 #### job_type = parallel
