@@ -106,3 +106,9 @@ Klick on `connect` and enter a new server. The host must be the leading compute 
 When you hit the connect button in the menu, you should have access to all the resources you asked for in your job script and are ready to open your data.
 
 
+## A. keyboard issue using vncviewer
+
+A common problem is that the keyboard mapping gets all mixed-up after vncviewer windows is deselected. To avoid this problem, add in ~/.vnc/xstart before running vncviewer:  
+```
+export XKL_XMODMAP_DISABLE=1 
+```
