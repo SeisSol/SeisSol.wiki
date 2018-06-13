@@ -4,12 +4,27 @@ As input a netcdf file with x-y-z coordinates and corresponding material propert
 # Basic installation/configuration
 
 ## Compiling the library
-example on SuperMuc:  
+Be careful that the python and gcc package is the same as for the compilation of SeisSol in a later step!
+
+#### example on SuperMuc
+* load the following modules (order matters!)
+
+`module switch mpi.ibm mpi.intel` since the ibm mpi interferes with python mpi
+
+`module load python/2.7_anaconda_mpi gcc netcdf/mpi cmake`
+
+* get the repository
+
 `git clone https://github.com/TUM-I5/ASAGI.git`  
-`module load netcdf/mpi cmake`  
+
+* set compiler options:
+
 `export FC=mpif90`  
 `export CXX=mpiCC`  
 `export CC=mpicc`  
+
+* install:
+
 `mkdir build`  
 `CMAKE_PREFIX_PATH=<path_to_netcdf>`  
 `cd build`  
@@ -17,10 +32,26 @@ example on SuperMuc:
 `make`  
 `make install`
 
+(the path to netcdf can be checked by typing `module show netcdf`, use the BASE path)
+
+* set the following paths
+
+`export PKG_CONFIG_PATH=<path_to_ASAGI>/build/lib/pkgconfig`
+
+`export LD_LIBRARY_PATH=<path_to_ASAGI>/build/lib`
+
 ## building SeisSol with ASAGI support
-simply add in the scons parameter file:  
+Simply add the following lines to the scons parameter file and make sure you use the same python and gcc package as for the compilation with ASAGI.
+
 `asagi=yes`  
 `zlibDir=<path_to_ASAGI>/build/lib/`  
+
+**Known issues:** “can not find Asagi” while compiling SeisSol
+
+There are a couple of options that can be checked:
+* SeiSol is compiled with a different python version
+* the paths to ASAGI are not included or correct, check `echo $PKG_CONFIG_PATH`  and `echo $LD_LIBRARY_PATH`
+* when re-installing ASAGI again it might also help to remove the temporary files .sconf_temp/ and .sconsign.dblite within the SeisSol folder
 
 # generating the netcdf input file
 
