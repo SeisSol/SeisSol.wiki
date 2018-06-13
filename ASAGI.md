@@ -20,7 +20,7 @@ example on SuperMuc:
 ## building SeisSol with ASAGI support
 simply add in the scons parameter file:  
 `asagi=yes`  
-`zlibDir=<path_to_ASAGI/build/lib/`  
+`zlibDir=<path_to_ASAGI>/build/lib/`  
 
 # generating the netcdf input file
 
