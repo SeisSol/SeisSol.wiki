@@ -11,6 +11,7 @@ example on SuperMuc:
 `export CXX=mpiCC`  
 `export CC=mpicc`  
 `mkdir build`  
+`CMAKE_PREFIX_PATH=<path_to_netcdf>`  
 `cd build`  
 `cmake ../ -DCMAKE_INSTALL_PREFIX=$HOME/<folder-to-ASAGI>/build/`  
 `make`  
@@ -19,7 +20,7 @@ example on SuperMuc:
 ## building SeisSol with ASAGI support
 simply add in the scons parameter file:  
 `asagi=yes`  
-`zlibDir=path to ASAGI`  
+`zlibDir=<path_to_ASAGI/build/lib/`  
 
 # generating the netcdf input file
 
