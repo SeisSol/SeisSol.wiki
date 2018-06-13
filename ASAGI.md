@@ -49,9 +49,9 @@ Simply add the following lines to the scons parameter file and make sure you use
 **Known issues:** “can not find Asagi” while compiling SeisSol
 
 There are a couple of options that can be checked:
-* SeiSol is compiled with a different python version
-* the paths to ASAGI are not included or correct, check `echo $PKG_CONFIG_PATH`  and `echo $LD_LIBRARY_PATH`
-* when re-installing ASAGI again it might also help to remove the temporary files .sconf_temp/ and .sconsign.dblite within the SeisSol folder
+* Is SeiSol compiled with a different python package?
+* Are the paths to ASAGI correctly included? Check `echo $PKG_CONFIG_PATH`  and `echo $LD_LIBRARY_PATH`
+* When re-installing ASAGI again it might also help to remove the temporary files .sconf_temp/ and .sconsign.dblite within the SeisSol folder
 
 # generating the netcdf input file
 
