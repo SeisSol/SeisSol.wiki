@@ -7,6 +7,7 @@ In order to run SeisSol, you need to first install:
 - Some MPI implementation
 - Metis for partitioning
 - Libxsmm package for small matrix multiplications
+- cmake for compiling ImpalaJIT (dependance of easi)
 
 A. Inital Adjustments to .bashrc
 --------------------------------
@@ -133,4 +134,4 @@ F. Running SeisSol
 
 Further information regarding meshing and parameter files etc. can be found
 in the documentation folder.
-See also [[First run]].
+See also [[A first example]].
