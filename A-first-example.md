@@ -14,7 +14,9 @@ To execute SeisSol, change to the `launch_SeisSol` directory and run:
 * `<configuration>` depends on your compilation setting (e.g. SeisSol_release_generatedKernels_dsnb_hybrid_none_9_4 for a Sandy Bridge architecture and order 4 accuracy in space and time).  
 * `<n>` is the number of processes/ the number of partition used. 
 * `<threads>` is the number of OpenMP threads per process (we usually use the number of CPU per core).    
-* `<branch>`: here we provide 2 parameters files, one for the master branch and one of the easi (development) branch. We recommend to use the easi setup and branch. The parameter file for the easi branch relies on the new easi parameter files (*.yaml files) for setting up these properties. On the other hand, the parameter file for the master branch call FORTRAN routines hard coded in SeisSol to set the material and fault properties (in src/Physics/ ini_model.f90 and ini_model_DR.f90).   
+* `<branch>`: here we provide 2 parameters files, for the master and the hardcoded_ini branch. We recommend to use the master branch. The master branch relies on easi parameter files (*.yaml files) for setting up some of the simulations properties. On the other hand, the hardcoded_ini branch call FORTRAN routines hardcoded in SeisSol to set the material and fault properties (in src/Physics/ ini_model.f90 and ini_model_DR.f90).   
+
+  
 **Hint:** Depending on the system you are using, the MPI launcher might be different from `mpiexec` (e.g. `mpiexec.hydra`).
 
 # Result verification
