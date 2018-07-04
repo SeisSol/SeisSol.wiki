@@ -4,7 +4,7 @@ The following help pages describe how to build a structural model with Gocad.
 [[generating a CAD model using GOCAD: basic tutorial]]
 
 # Useful scripts
- https://github.com/SeisSol/SeisSol/tree/master/preprocessing/meshing/GocadRelatedScripts  
+ https://github.com/SeisSol/Meshing/tree/master/GocadRelatedScripts  
 These python scripts are useful for creating the surfaces used in the CAD model. They are documented (try -h option).
 
 
