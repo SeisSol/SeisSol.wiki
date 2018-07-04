@@ -1,7 +1,6 @@
 # Input files
 
-The python scripts used in this tutorial are in the folder [preprocessing/meshing/GocadRelatedScripts](https://github.com/SeisSol/SeisSol/tree/master/preprocessing/meshing/GocadRelatedScripts)
-and the input files in [ExampleFiles](https://github.com/SeisSol/SeisSol/tree/master/preprocessing/meshing/GocadRelatedScripts/ExampleFiles).
+The python scripts used in this tutorial are [here](https://github.com/SeisSol/Meshing/tree/master/GocadRelatedScripts) and the input files are [here](https://github.com/SeisSol/Meshing/tree/master/GocadRelatedScripts/ExampleFiles).
 
 
 Two *.dat files contain the structured point clouds representing the topographic layer and the fault.
