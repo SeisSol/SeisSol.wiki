@@ -17,6 +17,15 @@ Additional, more detailed information on several section are listed here.
 
 ## DynamicRupture
 
+### Reference point
+
+`XRef,YRef, ZRef` and `refPointMethod` allow defining the normal orientation for the fault output (two possible orientations). 
+* If `refPointMethod = 0`, the normal orientation is defined using the distance to a reference point P_Ref (XRef,YRef,ZRef). The normal points towards the nearest tetrahedron (distance to the centre of the element) to P_Ref.
+* If `refPointMethod = 1`, the normal orientation is the one whose scalar product with the reference vector V_Ref (XRef,YRef,ZRef) is positive.
+
+The reference point only affects the fault output. That is, a wrongly set reference points won't change the sign of the ground-motions. If  the normal n is defined by (n1,n2,n3), the (to be normalized) base vector in the strike direction U_s is defined in SeisSol by (n2,-n1,0). Because of that, inverting the direction of n (by changing XRef, YRef and ZRef) affects the direction of U_s and U_d (base vector in the dip direction).
+
+
 ## Discretization
 * **ClusteredLTS**: An integer defining the algorithm used for clustered local time-stepping. `1` means global time-stepping, `2`, `3`, ... defines the multi-rate for the time steps of the clusters. (Default: 0)
 
