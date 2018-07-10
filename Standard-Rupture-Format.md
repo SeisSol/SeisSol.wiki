@@ -3,7 +3,7 @@ With help of the SRF format, one may specify several subfaults (point sources), 
 * we do not complicate the build and use of SeisSol and
 * we are able to use a binary format which greatly reduces the loading time.
 
-_Hint:_ Use [krfviewer](https://github.com/SeisSol/Geodata/tree/master/krfviewer) to inspect Standard Rupture Format files and to test projections.
+**Hint:** Use [krfviewer](https://github.com/SeisSol/Geodata/tree/master/krfviewer) to inspect Standard Rupture Format files and to test projections.
 
 ## NetCDF Rupture Format (NRF)
 The NRF is an intermediate format for describing kinematic rupture models. It is not meant to be used directly but it should be generated from a SRF file. To do so, you require the tool [rconv](https://github.com/SeisSol/SeisSol/blob/master/preprocessing/science/rconv/). Note that some python scripts required for compiling rconv are given as a symbolic link in rconv, the link being a relative path. This mean that **you need the whole SeisSol repository to compile it**.
