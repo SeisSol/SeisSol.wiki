@@ -33,4 +33,4 @@ STF(2,1)
 ...
 STF(nsubfaults,1)
 ```
-From the source, it seems that Mij is defined in a fault local coordinate system defined by strike, dip and rake.
+From the source, it seems that Mij is defined in a fault local coordinate system defined by strike, dip and rake, see for instance here: https://github.com/SeisSol/SeisSol/blob/master/src/SourceTerm/PointSource.cpp#L45
