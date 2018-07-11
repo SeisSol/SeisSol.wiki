@@ -1,5 +1,3 @@
-# Point source (older implementation)
-
 Using `Type = 50` is the old and non-optimal way to include a point source in SeisSol.
 It might nevertheless still be useful for modeling a non double-couple point source (not currently possible with the nrf source description).
 
@@ -34,3 +32,5 @@ STF(1,ndt)
 STF(2,1)
 ...
 STF(nsubfaults,1)
+```
+From the source, it seems that Mij is defined in a fault local coordinate system defined by strike, dip and rake.
