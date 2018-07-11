@@ -22,6 +22,7 @@ Welcome to the SeisSol wiki!
    1. [[ASAGI]]
    2. Kinematic sources
        1. [[Standard Rupture Format]]
+       1. [[Point source (older implementation)]]
    3. [[Dynamic Rupture]]
    4. [[Computing time vs order of accuracy]]
    5. [[Performance measurement]] 
