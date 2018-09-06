@@ -30,3 +30,7 @@ For checkpointing one should also switch to POSIX or SIONlib.
 
 Using Intel/16.0 on supermuc, we observed some bugs in the fault stress initialization (you can see the inprint of some partitions in the initial stress). The bugs are not showing off with latest Intel/17.0 module.
 
+# "Holes" in the fault output
+
+"Holes" in the fault output may appear if the reference point or reference vector, defined by (Xref, Yref and Zref) is wrongly located (point exactly on the fault, or null vector).
+
