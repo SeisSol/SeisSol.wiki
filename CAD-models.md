@@ -21,3 +21,9 @@ It can occur that the procedure described in [[Remeshing the topography]] is not
 
 # Dealing with intersection artefacts
 [[Manually fixing an intersection in Gocad]]
+
+
+# On the use of projections
+
+A special care must be taken when projecting from WGS84 to a projected coordinate system (e.g. mercator) as the coordinates of the projected model can then be centred on a point distant from (0,0), which can cause numerical precision issues in the GoCAD or in the mesher (by using unnecessarily significant digits) For instance, for the Kaikoura scenario, we used EPSG:3994, leading to a model centred on (6e6,-4e6) m for a model size of roughly 500 km. It can then be a good idea to manually centre back the model on (0,0,0). 
+
