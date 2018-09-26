@@ -3,7 +3,7 @@ In order to run SeisSol, you need to first install:
 - SCons     (for instructions see below)
 - hdf5      (for instructions see below)
 - netcdf (C-Release) (for instructions see below)
-- Intel Compiler (icc/icpc/ifort) Suite (GCC support can be added manually)
+- Intel 2017 Compiler (icc/icpc/ifort) Suite (GCC support can be added manually)
 - Some MPI implementation
 - Metis for partitioning
 - Libxsmm package for small matrix multiplications
