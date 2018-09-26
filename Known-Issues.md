@@ -28,6 +28,8 @@ For checkpointing one should also switch to POSIX or SIONlib.
 
 # easi and Intel/16.0
 
+Using Intel/16.0 in local cluster, compile error occurs in PUMLreader.cpp 
+
 Using Intel/16.0 on supermuc, we observed some bugs in the fault stress initialization (you can see the inprint of some partitions in the initial stress). The bugs are not showing off with latest Intel/17.0 module.
 
 # "Holes" in the fault output
