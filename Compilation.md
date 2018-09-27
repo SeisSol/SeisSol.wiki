@@ -100,7 +100,8 @@ G. Installing ParMetis (Optional:PUML mesh format)
 4. make config cc=mpiicc cxx=mpiicpc prefix=$HOME (must confirm compiler! Better use the same path as metis!)
 5. make install
 6. cd ..
-(Make sure parmetis/include contains metis.h and parmetis/lib contains libmetis.a. Ortherwise, compile error: cannot fine parmetis.)
+
+(Make sure parmetis/include contains metis.h and parmetis/lib contains libmetis.a. Ortherwise, compile error: cannot find parmetis.)
 
 H. Compiling SeisSol
 --------------------
