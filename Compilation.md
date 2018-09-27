@@ -134,26 +134,16 @@ metisDir='$HOME'
 zlibDir = 'path_to_ASAGI/lib'
 ```
 with:
-compileMode - release / debug
-
-parallelization - mpi / hybrid (mpi/openmp)
-
-logLevel  - info/ debug, warning or error
-
-ARCH - target architecture
-
-ORDER - convergence order you want to use
-
-generatedKernels - yes/no
-
-netcdfDir - path to netcdf
-
-hdf5Dir - path to hdf5
-
-metisDir - path to parmetis
-
+compileMode - release / debug;
+parallelization - mpi / hybrid (mpi/openmp);
+logLevel  - info/ debug, warning or error;
+ARCH - target architecture;
+ORDER - convergence order you want to use;
+generatedKernels - yes/no;
+netcdfDir - path to netcdf;
+hdf5Dir - path to hdf5;
+metisDir - path to parmetis;
 zlibDir - path to ASAGI lib (optional)
-
 Get your executable with
 ```
 scons -j 32 buildVariablesFile=build/options/supermuc_mac_cluster.py
