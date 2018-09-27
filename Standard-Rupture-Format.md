@@ -22,12 +22,21 @@ would lead to a geocentric coordinate system. You can test the correctness of yo
 ```
 echo 11.669 48.263 0.476 | cs2cs +proj=lonlat +datum=WGS84 +units=km +to +proj=utm +zone=33 +datum=WGS84 +units=m +axis=ned
 ```
+
 Besides correct projections, it is also important to specify the axis orientation with the +axis option. Examples:
 * +axis=ned: x=north, y=east, z=down
 * +axis=enu: x=east, y=north, z=up
 * +axis=seu: x=south, y=east, z=up
 
 If the axis description does not fit your mesh, your moment tensor will not be rotated correctly (according to strike, dip, and rake angles).
+
+### How to use Rconv
+
+To use e.g. Mercator projection, you can run
+```
+rconv -i input.srf -o output.nrf -m “+proj=merc +lon_0=central_longtitude +y_0=translation_along_y +x_0=translation_along_x +units=m +axis=enu” -x visualization.xdmf
+```
+More projection options can be found in proj.4 website.
 
 ### Checking the NRF file
 You may manually inspect a NRF file in order to verify its correctness. If you have NetCDF installed, you may enter
