@@ -122,13 +122,13 @@ compiler = 'intel'
 logLevel = 'info'
 
 netcdf='yes' 
-netcdfDir='$HOME' 
+netcdfDir='path_to_netcdf' 
 hdf5='yes'
-hdf5Dir='$HOME'
+hdf5Dir='path_to_netcdf'
 
 # additionally for puml mesh format
 metis = 'yes'
-metisDir='$HOME'
+metisDir='path_to_parmetis'
 
 # optional for ASAGI 
 zlibDir = 'path_to_ASAGI/lib'
