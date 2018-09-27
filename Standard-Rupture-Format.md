@@ -5,6 +5,10 @@ With help of the SRF format, one may specify several subfaults (point sources), 
 
 **Hint:** Use [krfviewer](https://github.com/SeisSol/Geodata/tree/master/krfviewer) to inspect Standard Rupture Format files and to test projections.
 
+**Note:** There is a slit difference in SRF version 1.0 and 2.0.  
+Point line 1 in 1.0: longitude latitude depth strike dip area tinit dt.  
+Point line 1 in 2.0: longitude latitude depth strike dip area tinit dt vs den. 
+
 ## NetCDF Rupture Format (NRF)
 The NRF is an intermediate format for describing kinematic rupture models. It is not meant to be used directly but it should be generated from a SRF file. To do so, you require the tool [rconv](https://github.com/SeisSol/SeisSol/blob/master/preprocessing/science/rconv/). Note that some python scripts required for compiling rconv are given as a symbolic link in rconv, the link being a relative path. This mean that **you need the whole SeisSol repository to compile it**.
 
