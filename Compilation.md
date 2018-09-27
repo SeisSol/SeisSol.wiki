@@ -5,7 +5,7 @@ In order to run SeisSol, you need to first install:
 - netcdf (C-Release) (for instructions see below)
 - Intel 2017 Compiler (icc/icpc/ifort) Suite (GCC support can be added manually)
 - Some MPI implementation
-- ParMetis for partitioning
+- ParMetis/Metis for partitioning
 - Libxsmm package for small matrix multiplications
 - cmake for compiling ImpalaJIT (dependance of easi)
 
