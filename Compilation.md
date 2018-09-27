@@ -28,7 +28,7 @@ A. Inital Adjustments to .bashrc
     export C_INCLUDE_PATH=$HOME/include:$C_INCLUDE_PATH 
     export CPLUS_INCLUDE_PATH=$HOME/include:$CPLUS_INCLUDE_PATH
 
-    ######  parmetis library necessary  ##############
+    ######  ParMetis library necessary (Optional) ##############
     export PARMETIS_BASE='path_to_parmetis'
     export PARMETIS_LIBDIR='path_to_parmetis/lib'
     ```
