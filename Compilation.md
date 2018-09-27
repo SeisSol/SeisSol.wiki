@@ -82,6 +82,8 @@ E. Installing Libxsmm
 3. add libxsmm/bin to path
 
 F. Installing Metis  (Optional:PUML mesh format)
+---------------------
+
 $ tar -xvf metis-5.1.0.tar.gz
 $ cd metis-5.1.0 
 $ edit ./include/metis.h IDXTYPEWIDTH to be 64 (default is 32).
@@ -90,6 +92,8 @@ $ make install
 $ cd ..
 
 G. Installing ParMetis (Optional:PUML mesh format)
+---------------------
+
 $ tar -xvf parmetis-4.0.3
 $ cd parmetis-4.0.3 
 $ edit ./metis/include/metis.h IDXTYPEWIDTH to be 64 (default is 32).
