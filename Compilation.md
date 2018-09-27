@@ -84,22 +84,22 @@ E. Installing Libxsmm
 F. Installing Metis  (Optional:PUML mesh format)
 ---------------------
 
-$ tar -xvf metis-5.1.0.tar.gz
-$ cd metis-5.1.0 
-$ edit ./include/metis.h IDXTYPEWIDTH to be 64 (default is 32).
-$ make config cc=mpiicc cxx=mpiicpc prefix=$HOME (must confirm compiler!!!)
-$ make install
-$ cd ..
+1. tar -xvf metis-5.1.0.tar.gz
+2. cd metis-5.1.0 
+3. edit ./include/metis.h IDXTYPEWIDTH to be 64 (default is 32).
+4. make config cc=mpiicc cxx=mpiicpc prefix=$HOME (must confirm compiler!!!)
+5. make install
+6. cd ..
 
 G. Installing ParMetis (Optional:PUML mesh format)
 ---------------------
 
-$ tar -xvf parmetis-4.0.3
-$ cd parmetis-4.0.3 
-$ edit ./metis/include/metis.h IDXTYPEWIDTH to be 64 (default is 32).
-$ make config cc=mpiicc cxx=mpiicpc prefix=$HOME (must confirm compiler! Better use the same path as metis!)
-$ make install
-$ cd ..
+1. tar -xvf parmetis-4.0.3
+2. cd parmetis-4.0.3 
+3. edit ./metis/include/metis.h IDXTYPEWIDTH to be 64 (default is 32).
+4. make config cc=mpiicc cxx=mpiicpc prefix=$HOME (must confirm compiler! Better use the same path as metis!)
+5. make install
+6. cd ..
 (Make sure parmetis/include contains metis.h and parmetis/lib contains libmetis.a. Ortherwise, compile error: cannot fine parmetis.)
 
 H. Compiling SeisSol
