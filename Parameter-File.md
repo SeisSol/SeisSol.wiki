@@ -15,7 +15,14 @@ Additional, more detailed information on several section are listed here.
 
 ## Equations
 
+## IniCondition
+
+## Boundaries
+
 ## DynamicRupture
+### FL
+Friction constitutive law.
+2: linear slip-weakening
 
 ### Reference point
 
@@ -25,9 +32,20 @@ Additional, more detailed information on several section are listed here.
 
 The reference point only affects the fault output. That is, a wrongly set reference points won't change the sign of the ground-motions. If  the normal n is defined by (n1,n2,n3), the (to be normalized) base vector in the strike direction U_s is defined in SeisSol by (n2,-n1,0). Because of that, inverting the direction of n (by changing XRef, YRef and ZRef) affects the direction of U_s and U_d (base vector in the dip direction).
 
+## Elementwise
+
+## Pickpoint
+
+## SourceType
+SeisSol support point source (Type=50) and standard rupture format (Type=42). FileName: input file.
+
+## MeshNML
+SeisSol supports three mesh format: Gambit3D-fast, Netcdf and PUML
 
 ## Discretization
 * **ClusteredLTS**: An integer defining the algorithm used for clustered local time-stepping. `1` means global time-stepping, `2`, `3`, ... defines the multi-rate for the time steps of the clusters. (Default: 0)
+
+## SpongeLayer
 
 ## Output
 * **OutputRegionBounds**: A floating point array of size 6 that describes the region of the wave field that should be written. The region is specified in the form `xmin xmax ymin ymax zmin zmax`. The default is `0 0 0 0 0 0` and means that the entire domain should be written.
@@ -44,3 +62,10 @@ You cannot explicitly specify to load a checkpoint. If the active checkpoint bac
 The parallel checkpoint back-ends (HDF5, MPI-IO, SIONlib) support several tuning [[environment variables]].
 
 **Hint:** Currently only the output of the wave field is designed to work with checkpoints. Other outputs such as receivers and fault output might require an additional post-processing when SeisSol is restarted from a checkpoint.
+
+## AbortCriteria
+EndTime = 10.0
+
+## Analysis
+
+## Debugging
