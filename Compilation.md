@@ -5,7 +5,7 @@ In order to run SeisSol, you need to first install:
 - netcdf (C-Release) (for instructions see below)
 - Intel 2017 Compiler (icc/icpc/ifort) Suite (GCC support can be added manually)
 - Some MPI implementation
-- Metis for partitioning
+- ParMetis for partitioning
 - Libxsmm package for small matrix multiplications
 - cmake for compiling ImpalaJIT (dependance of easi)
 
@@ -27,6 +27,10 @@ A. Inital Adjustments to .bashrc
     #This 2 lines have been suggested by @yzs981130 (not sure they are really necessary)
     export C_INCLUDE_PATH=$HOME/include:$C_INCLUDE_PATH 
     export CPLUS_INCLUDE_PATH=$HOME/include:$CPLUS_INCLUDE_PATH
+
+    ######  parmetis library necessary  ##############
+    export PARMETIS_BASE='path_to_parmetis'
+    export PARMETIS_LIBDIR='path_to_parmetis/lib'
     ```
 
 
@@ -77,7 +81,24 @@ E. Installing Libxsmm
 2. make generator
 3. add libxsmm/bin to path
 
-F. Compiling SeisSol
+F. Installing Metis  (Optional:PUML mesh format)
+$ tar -xvf metis-5.1.0.tar.gz
+$ cd metis-5.1.0 
+$ edit ./include/metis.h IDXTYPEWIDTH to be 64 (default is 32).
+$ make config cc=mpiicc cxx=mpiicpc prefix=$HOME (must confirm compiler!!!)
+$ make install
+$ cd ..
+
+G. Installing ParMetis (Optional:PUML mesh format)
+$ tar -xvf parmetis-4.0.3
+$ cd parmetis-4.0.3 
+$ edit ./metis/include/metis.h IDXTYPEWIDTH to be 64 (default is 32).
+$ make config cc=mpiicc cxx=mpiicpc prefix=$HOME (must confirm compiler! Better use the same path as metis!)
+$ make install
+$ cd ..
+(Make sure parmetis/include contains metis.h and parmetis/lib contains libmetis.a. Ortherwise, compile error: cannot fine parmetis.)
+
+H. Compiling SeisSol
 --------------------
 Get the latest version of SeisSol on git by cloning the whole repository including all submodules:
 ```
@@ -97,7 +118,7 @@ netcdfDir='$HOME'
 hdf5='yes'
 hdf5Dir='$HOME'
 
-#additionally for puml mesh format
+# additionally for puml mesh format
 metis = 'yes'
 metisDir='$HOME'
 ```
@@ -109,7 +130,7 @@ ORDER - convergence order you want to use
 generatedKernels - yes/no
 netcdfDir - path to netcdf
 hdf5Dir - path to hdf5
-metisDir - path to metis
+metisDir - path to parmetis
 
 Get your executable with
 ```
@@ -126,7 +147,7 @@ the generatedKernels=no switch. However this result in roughly 6X less performan
 
 
 
-F. Running SeisSol
+H. Running SeisSol
 --------------------
 1. Follow the instructions on: https://github.com/SeisSol/SeisSol/wiki/Configuration
 2. run SeisSol version of interest
