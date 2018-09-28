@@ -26,20 +26,12 @@ Friction constitutive law.
 
 ### Reference point
 
-`XRef,YRef, ZRef` and `refPointMethod` allow defining the normal orientation for the fault output (two possible orientations). 
+`XRef,YRef, ZRef` and `refPointMethod` allow defining the normal orientation for the fault output (two possible orientations), from which the positive strike and dip coordinates are derived. 
 * If `refPointMethod = 0`, the normal orientation is defined using the distance to a reference point P_Ref (XRef,YRef,ZRef). The normal points away from the nearest tetrahedron (distance to the centre of the element) to P_Ref.
-* If `refPointMethod = 1`, the normal orientation is the one whose scalar product with the reference vector V_Ref (XRef,YRef,ZRef) is negative.
+* If `refPointMethod = 1`, the normal is the one whose scalar product with the reference vector V_Ref (XRef,YRef,ZRef) is positive.
 
-The reference point only affects the fault output. That is, a wrongly set reference points does not affect the polarity of the ground motions and deformations. If  the normal n is defined by **n**, the base vector in the strike direction and in the dip direction **U_s** and **U_d** are defined in SeisSol by:
-
-**U_s0** = **n** x **u_z**  
-**U_s** =  **U_s0**/|**U_s0**|  
-and     
-**U_d0** = **n** x **U_s**  
-**U_d** =  **U_d0**/|**U_d0**|  
-
-Where (u_z is the unit vector pointing up and x is the cross product).  
-We observe that inverting the direction of n (by changing XRef, YRef and ZRef) invert the direction of **U_d** (base vector in the dip direction).
+For a dipping fault, if `refPointMethod = 1` and (XRef,YRef,ZRef)=(0,0,-1), SeisSol convention is "dip vector pointing up" and "positive strike if right-lateral fault slip". A more typical convention is "dip pointing up and positive strike if left-lateral fault slip". Such more standard convention can be achieved by multiplying all strike variable by -1. Inverting the direction of n (by changing XRef, YRef and ZRef) invert the positive direction of dip.  
+The reference point only affects the fault output. That is, a wrongly set reference points does not affect the polarity of the ground motions and deformations. 
 
 ## Elementwise
 
