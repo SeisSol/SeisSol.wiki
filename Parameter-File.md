@@ -27,10 +27,19 @@ Friction constitutive law.
 ### Reference point
 
 `XRef,YRef, ZRef` and `refPointMethod` allow defining the normal orientation for the fault output (two possible orientations). 
-* If `refPointMethod = 0`, the normal orientation is defined using the distance to a reference point P_Ref (XRef,YRef,ZRef). The normal points towards the nearest tetrahedron (distance to the centre of the element) to P_Ref.
-* If `refPointMethod = 1`, the normal orientation is the one whose scalar product with the reference vector V_Ref (XRef,YRef,ZRef) is positive.
+* If `refPointMethod = 0`, the normal orientation is defined using the distance to a reference point P_Ref (XRef,YRef,ZRef). The normal points away from the nearest tetrahedron (distance to the centre of the element) to P_Ref.
+* If `refPointMethod = 1`, the normal orientation is the one whose scalar product with the reference vector V_Ref (XRef,YRef,ZRef) is negative.
 
-The reference point only affects the fault output. That is, a wrongly set reference points won't change the sign of the ground-motions. If  the normal n is defined by (n1,n2,n3), the (to be normalized) base vector in the strike direction U_s is defined in SeisSol by (n2,-n1,0). Because of that, inverting the direction of n (by changing XRef, YRef and ZRef) affects the direction of U_s and U_d (base vector in the dip direction).
+The reference point only affects the fault output. That is, a wrongly set reference points does not affect the polarity of the ground motions and deformations. If  the normal n is defined by **n**, the base vector in the strike direction and in the dip direction **U_s** and **U_d** are defined in SeisSol by:
+
+**U_s0** = **n** x **u_z**  
+**U_s** =  **U_s0**/|**U_s0**|  
+and     
+**U_d0** = **n** x **U_s**  
+**U_d** =  **U_d0**/|**U_d0**|  
+
+Where (u_z is the unit vector pointing up and x is the cross product).  
+We observe that inverting the direction of n (by changing XRef, YRef and ZRef) invert the direction of **U_d** (base vector in the dip direction).
 
 ## Elementwise
 
