@@ -58,9 +58,9 @@ We define, with __n__ again being a face's normal,\
 \
 _Example:_ One has a planar fault with normal __N__. Then a good reference direction would be __N__.
 
-_Application Example:_ Assume you have chosen a _enu_ coordinate system (x=east, y=north, z=up). Your fault is in the x-z-plane (strike-slip fault) and you set the reference point to (0,10000,0) with `refPointMethod=0`. Hence, the faces with normal (0,-1,0) make up the "+"-side.
+_Application Example:_ Assume you have chosen a _enu_ coordinate system (x=east, y=north, z=up). Your fault is in the x-z-plane with y=0 (strike-slip fault) and you set the reference point to (0,10000,0) with `refPointMethod=0`. Then, the faces with normal (0,-1,0) make up the "+"-side. In this case, all vertices of the "+"-tetrahedron lie in the half-plane with y positive.
 
-In the fault output, a strike and dip direction is defined (see `create_fault_rotationmatrix.f90`). For the normal (0,-1,0), one would obtain (-1,0,0) as strike direction (west). Hence, a positive slip-rate indicates a right-lateral fault with the hanging wall moving towards east for an observer standing on the foot wall.
+In the fault output, a strike and dip direction is defined (see `create_fault_rotationmatrix.f90`). For the normal (0,-1,0), one would obtain (-1,0,0) as strike direction (west). Recalling the definition of the slip rate, a positive slip rate indicates left-lateral motion.
 
 ## Elementwise
 
