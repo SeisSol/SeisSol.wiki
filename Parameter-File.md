@@ -26,12 +26,41 @@ Friction constitutive law.
 
 ### Reference point
 
-`XRef,YRef, ZRef` and `refPointMethod` allow defining the normal orientation for the fault output (two possible orientations), from which the positive strike and dip coordinates are derived. 
-* If `refPointMethod = 0`, the normal orientation is defined using the distance to a reference point P_Ref (XRef,YRef,ZRef). The normal points away from the nearest tetrahedron (distance to the centre of the element) to P_Ref.
-* If `refPointMethod = 1`, the normal is the one whose scalar product with the reference vector V_Ref (XRef,YRef,ZRef) is positive.
+The slip rate is defined as the velocity difference of the two sides of a fault, that is,
 
-For a dipping fault, if `refPointMethod = 1` and (XRef,YRef,ZRef)=(0,0,-1), SeisSol convention is "dip vector pointing up" and "positive strike if right-lateral fault slip". A more typical convention is "dip pointing up and positive strike if left-lateral fault slip". Such more standard convention can be achieved by multiplying all strike variable by -1. Inverting the direction of n (by changing XRef, YRef and ZRef) invert the positive direction of dip.  
-The reference point only affects the fault output. That is, a wrongly set reference points does not affect the polarity of the ground motions and deformations. 
+![equation](https://latex.codecogs.com/gif.latex?\Delta&space;v=v^{&plus;}-v^{-}).
+
+A practical issue is to define which side at an interface corresponds to "+" and which one to "-". The reference point defines which side is which and it is __crucial__ to set it correctly.
+
+The parameters `XRef, YRef, ZRef` define the coordinate vector of the reference point, which we denote with __r__.
+Furthermore, the `refPointMethod` has to specified, whose effect is outlined in the following.
+
+1. __`refPointMethod=0`__\
+In order to decide if a side of a fault is "+" or "-" we compute the vectors __n__, __x__, and __y__ for a face of a tetrahedron, whose boundary condition indicates it to be part of the fault.
+The vector __n__ is the face's normal, which always points outward with respect to the tetrahedron. The vector __x__ is an arbitrary vertex of the face and the vector __y__ is face's the missing vertex, that is, the vertex which belongs to the tetrahedron but not to the face.\
+We define\
+\
+![equation](https://latex.codecogs.com/gif.latex?\text{isPlus}=\left<\mathbf{r}-\mathbf{x},\mathbf{n}\right>\cdot\left<\mathbf{y}-\mathbf{x},\mathbf{n}\right>>0)\
+isPlus is only true whenever __r__-__x__ and __y__-__x__ point in the same direction (lie in the same halfspace w.r.t. __n__)
+\
+This method works, as long as sign of the first dot product is the same for all faces tagged as being part of the fault.\
+_Example:_ One has a planar fault with normal __N__ and an arbitrary point __z__ on the plane. Then a good reference point would be __z__+__N__. In this case, __n__=__N__ and\
+\
+![equation](https://latex.codecogs.com/gif.latex?\left<\mathbf{z}&plus;\mathbf{N}-\mathbf{x},\mathbf{n}\right>=\left<\mathbf{z}-\mathbf{x},\mathbf{N}\right>&plus;\left<\mathbf{N},\mathbf{N}\right>=\left<\mathbf{N},\mathbf{N}\right>)
+\
+that is, the first dot product becomes independent of the face.
+
+2. __`refPointMethod=1`__\
+Here, __r__ should be rather be called reference direction instead of reference point.\
+We define, with __n__ again being a face's normal,\
+\
+![equation](https://latex.codecogs.com/gif.latex?\text{isPlus}=\left<\mathbf{r},\mathbf{n}\right>>0)
+\
+_Example:_ One has a planar fault with normal __N__. Then a good reference direction would be __N__.
+
+_Application Example:_ Assume you have chosen a _enu_ coordinate system (x=east, y=north, z=up). Your fault is in the x-z-plane (strike-slip fault) and you set the reference point to (0,10000,0) with `refPointMethod=0`. Hence, the faces with normal (0,-1,0) make up the "+"-side.
+
+In the fault output, a strike and dip direction is defined (see `create_fault_rotationmatrix.f90`). For the normal (0,-1,0), one would obtain (-1,0,0) as strike direction (west). Hence, a positive slip-rate indicates a right-lateral fault with the hanging wall moving towards east for an observer standing on the foot wall.
 
 ## Elementwise
 
