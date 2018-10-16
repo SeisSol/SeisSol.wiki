@@ -41,7 +41,7 @@ The vector __n__ is the face's normal, which always points outward with respect 
 We define\
 \
 ![equation](https://latex.codecogs.com/gif.latex?\text{isPlus}=\left<\mathbf{r}-\mathbf{x},\mathbf{n}\right>\cdot\left<\mathbf{y}-\mathbf{x},\mathbf{n}\right>>0)\
-isPlus is only true whenever __r__-__x__ and __y__-__x__ point in the same direction (lie in the same halfspace w.r.t. __n__).
+isPlus is only true whenever __r__-__x__ and __y__-__x__ point in the same direction (lie in the same half-space w.r.t. __n__).
 \
 This method works, as long as sign of the first dot product is the same for all faces tagged as being part of the fault.\
 _Example:_ One has a planar fault with normal __N__ and an arbitrary point __z__ on the plane. Then a good reference point would be __z__+__N__. In this case, __n__=__N__ and\
@@ -58,7 +58,7 @@ We define, with __n__ again being a face's normal,\
 \
 _Example:_ One has a planar fault with normal __N__. Then a good reference direction would be __N__.
 
-_Application Example:_ Assume you have chosen a _enu_ coordinate system (x=east, y=north, z=up). Your fault is in the x-z-plane with y=0 (strike-slip fault) and you set the reference point to (0,10000,0) with `refPointMethod=0`. Then, the faces with normal (0,-1,0) make up the "+"-side. In this case, all vertices of the "+"-tetrahedron lie in the half-plane with y positive.
+_Application Example:_ Assume you have chosen a _enu_ coordinate system (x=east, y=north, z=up). Your fault is in the x-z-plane with y=0 (strike-slip fault) and you set the reference point to (0,10000,0) with `refPointMethod=0`. Then, the faces with normal (0,-1,0) make up the "+"-side. In this case, all vertices of the "+"-tetrahedron lie in the half-space ![y>=0](https://latex.codecogs.com/gif.latex?y\ge0).
 
 In the fault output, a strike and dip direction is defined (see `create_fault_rotationmatrix.f90`). For the normal (0,-1,0), one would obtain (-1,0,0) as strike direction (west). Recalling the definition of the slip rate, a positive slip rate indicates left-lateral motion.
 
