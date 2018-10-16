@@ -41,7 +41,7 @@ The vector __n__ is the face's normal, which always points outward with respect 
 We define\
 \
 ![equation](https://latex.codecogs.com/gif.latex?\text{isPlus}=\left<\mathbf{r}-\mathbf{x},\mathbf{n}\right>\cdot\left<\mathbf{y}-\mathbf{x},\mathbf{n}\right>>0)\
-isPlus is only true whenever __r__-__x__ and __y__-__x__ point in the same direction (lie in the same halfspace w.r.t. __n__)
+isPlus is only true whenever __r__-__x__ and __y__-__x__ point in the same direction (lie in the same halfspace w.r.t. __n__).
 \
 This method works, as long as sign of the first dot product is the same for all faces tagged as being part of the fault.\
 _Example:_ One has a planar fault with normal __N__ and an arbitrary point __z__ on the plane. Then a good reference point would be __z__+__N__. In this case, __n__=__N__ and\
