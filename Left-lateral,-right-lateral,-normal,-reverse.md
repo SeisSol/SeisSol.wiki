@@ -40,3 +40,10 @@ In summary, we obtain the following table
 or logically
 
 ![equation](https://latex.codecogs.com/gif.latex?\text{isNormal}:=(&plus;=\text{hanging&space;wall})\leftrightarrow(z=\text{up}))
+
+## Example
+We have a 60° dipping normal fault with 90° strike and zero rake with _enu_ convention. (That is, the strike is east.) The normal of the fault plane, which points from the foot wall to the hanging wall, is given by
+
+![equation](https://latex.codecogs.com/gif.latex?N:=\frac{1}{2}\begin{pmatrix}1&space;&&space;0&space;&&space;\sqrt{3}\end{pmatrix})
+
+Hence, we set the reference point to __x__ + a __N__, where a > 0 and __x__ is an arbitrary point on the fault. In this case, the reference point is inside the hanging wall and we obtain a normal fault.
