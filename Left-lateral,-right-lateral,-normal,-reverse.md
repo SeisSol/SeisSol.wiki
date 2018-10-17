@@ -19,3 +19,24 @@ So, e.g., for _enu_ we always have a left-lateral motion, as __s__ and __l__ are
 "The foot wall (hanging wall) is defined as the block below (above) the fault plane. (...) the hanging wall moves up with respect to the foot wall and the fault is known as _reverse_. (...) the opposite happens and the fault is said to be _normal_." [J. Pujol, Elastic Wave Propagation and Generation in Seismology]
 
 In SeisSol, the dip vector is (not normalised)
+
+![equation](https://latex.codecogs.com/gif.latex?d:=n\times&space;s=n\times(-e_3\times&space;n)=-e_3+n_zn)
+
+We used Grassmann's Identity for the last step. In particular, we observe that the dip vector __d__ is independent of the reference point, as we obtain the same vector for -__n__ and, as __n__ is normalised and
+
+![equation](https://latex.codecogs.com/gif.latex?d_z:=-e_3+n_z^2),
+
+the dip vector always points in -z direction. That is, the "+"-side moves down for _enu_ and the "+"-side moves up for _ned_ (assuming positive slip rate).
+
+Normal or reverse depends also on the reference point. If the reference point is inside the hanging wall (foot wall) the "+"-side corresponds to the hanging wall (foot wall).
+
+In summary, we obtain the following table
+
+| | + = foot wall | + = hanging wall|
+| --- | --- | --- |
+| z = up | reverse | normal |
+| z = down | normal | reverse |
+
+or logically
+
+![equation](https://latex.codecogs.com/gif.latex?\text{isNormal}:=(&plus;=\text{hanging&space;wall})\leftrightarrow(z=\text{up}))
