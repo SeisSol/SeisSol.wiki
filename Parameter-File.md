@@ -62,6 +62,8 @@ _Application Example:_ Assume you have chosen a _enu_ coordinate system (x=east,
 
 In the fault output, a strike and dip direction is defined (see `create_fault_rotationmatrix.f90`). For the normal (0,-1,0), one would obtain (-1,0,0) as strike direction (west). Recalling the definition of the slip rate, a positive slip rate indicates left-lateral motion.
 
+Read the article [Left-lateral, right-lateral, normal, reverse](../Left-lateral,-right-lateral,-normal,-reverse) for more information.
+
 ## Elementwise
 
 ## Pickpoint
