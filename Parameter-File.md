@@ -40,7 +40,7 @@ In order to decide if a side of a fault is "+" or "-" we compute the vectors __n
 The vector __n__ is the face's normal, which always points outward with respect to the tetrahedron. The vector __x__ is an arbitrary vertex of the face and the vector __y__ is face's the missing vertex, that is, the vertex which belongs to the tetrahedron but not to the face.\
 We define\
 \
-![equation](https://latex.codecogs.com/gif.latex?\text{isPlus}=\left<\mathbf{r}-\mathbf{x},\mathbf{n}\right>\cdot\left<\mathbf{y}-\mathbf{x},\mathbf{n}\right>>0)\
+![equation](https://latex.codecogs.com/gif.latex?\text{isPlus}:=\left<\mathbf{r}-\mathbf{x},\mathbf{n}\right>\cdot\left<\mathbf{y}-\mathbf{x},\mathbf{n}\right>>0)\
 isPlus is only true whenever __r__-__x__ and __y__-__x__ point in the same direction (lie in the same half-space w.r.t. __n__).
 \
 This method works, as long as sign of the first dot product is the same for all faces tagged as being part of the fault.\
@@ -54,7 +54,7 @@ that is, the first dot product becomes independent of the face.
 Here, __r__ should be rather be called reference direction instead of reference point.\
 We define, with __n__ again being a face's normal,\
 \
-![equation](https://latex.codecogs.com/gif.latex?\text{isPlus}=\left<\mathbf{r},\mathbf{n}\right>>0)
+![equation](https://latex.codecogs.com/gif.latex?\text{isPlus}:=\left<\mathbf{r},\mathbf{n}\right>>0)
 \
 _Example:_ One has a planar fault with normal __N__. Then a good reference direction would be __N__.
 
