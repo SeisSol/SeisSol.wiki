@@ -9,10 +9,13 @@ Assume we stand on the "-"-side and look towards the "+"-side, then if the strik
 
 where __u__ is the unit vector which points up (e.g. (0,0,1) for _enu_ or (0,0,-1) for _ned_).
 
-In SeisSol, the strike vector is
+In SeisSol, the strike vector is (not normalised)
 
 ![equation](https://latex.codecogs.com/gif.latex?s:=(-e_3)\times&space;n)
 
 So, e.g., for _enu_ we always have a left-lateral motion, as __s__ and __l__ are parallel, and for _ned_ we always have a right-lateral motion as __s__ and __l__ are anti-parallel.
 
 ## Normal and reverse
+"The foot wall (hanging wall) is defined as the block below (above) the fault plane. (...) the hanging wall moves up with respect to the foot wall and the fault is known as _reverse_. (...) the opposite happens and the fault is said to be _normal_." [J. Pujol, Elastic Wave Propagation and Generation in Seismology]
+
+In SeisSol, the dip vector is (not normalised)
