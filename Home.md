@@ -11,7 +11,8 @@ Welcome to the SeisSol wiki!
    1. [[Configuration]]
    2. [[Parameter File]]
    3. [[easi]]
-   4. [[Environment Variables]]
+   4. [[Fault tagging]]
+   5. [[Environment Variables]]
 6. Output
     1. [[Fault output]]
     3. [[Free-surface output]]
